@@ -1,4 +1,10 @@
 import { createApp } from 'vue'
 import App from './App.vue'
+import router from './router';
 
-createApp(App).mount('#app')
+const app = createApp(App);
+
+app.use(router); // 使用Vue Router插件
+
+
+app.mount('#app');
