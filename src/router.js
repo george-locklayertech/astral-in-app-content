@@ -1,6 +1,7 @@
 import {createRouter, createWebHistory} from 'vue-router';
 import WebListPage from './pages/WebList.vue';
 import FeedbackPage from './pages/FeedbackPage.vue';
+import CreateFeedbackPage from './pages/CreateFeedbackPage.vue';
 
 const router = createRouter({
 	history: createWebHistory(),
@@ -8,6 +9,7 @@ const router = createRouter({
 		{path: '/', component: WebListPage, name: 'webList'},
 		{path: '/weblist', component: WebListPage, name: 'webList'},
 		{path: '/feedback', component: FeedbackPage, name: 'feedback'},
+		{path: '/createFeedback', component: CreateFeedbackPage, name: 'createFeedback'},
 		{
 			path: '/:pathMatch(.*)*',
 			redirect: '/' // 重定向到默认路径

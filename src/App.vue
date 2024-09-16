@@ -16,7 +16,7 @@ export default {
 :root {
 	--primary-color: #FF8900;
 	--background-color: #1f1f35;
-	--white-color: #E6D5B8;
+	--white-color: rgb(230, 213, 184);
 	--red-color: #e45826;
 }
 #app {
