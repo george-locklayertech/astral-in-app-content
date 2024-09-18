@@ -1,6 +1,6 @@
 <template>
-	<div class="feedback-container">
-		<div class="feedback-btn">新建问题反馈</div>
+	<div class="page-container">
+		<div class="feedback-btn" @click="onNewFeedback()">新建问题反馈</div>
 
 		<div class="feedback-des-container">
 			<div class="feedback-des-title">我的反馈</div>
@@ -28,18 +28,15 @@ export default {
 			} else {
 				window.open(url, '_blank');
 			}
+		},
+		onNewFeedback() {
+			this.$router.push({ path: '/createFeedback' })
 		}
 	}
 }
 </script>
 
 <style scoped>
-.feedback-container {
-	display: flex;
-	flex-direction: column;
-	align-items: center;
-	padding: 16px;
-}
 
 .feedback-btn{
 	background-color: var(--primary-color);
