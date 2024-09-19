@@ -23,7 +23,23 @@
 		</div>
 		<textarea v-if="this.getCurrentSelectedItem && !this.getCurrentSelectedItem.next" placeholder="请在此输入反馈信息" rows="5"/>
 
-		<div class="feedback-add-attachments"></div>
+		<div class="feedback-add-attachments" v-if="this.showSubmit()">
+			<div class="feedback-add-attachments-label">添加图片：</div>
+
+			<div class="upload-btn-container" @click="this.onUploadImage" v-if="this.inUploadingImage === false">
+				<img class="upload-btn-container-image" src="../assets/plus_white.svg" alt="plus">
+				<div class="upload-btn-container-text">点击添加</div>
+			</div>
+
+			<div class="upload-progress-bar-container" v-if="this.inUploadingImage === true">
+				<div class="upload-progress-text">正在上传 {{this.uploadingProgressPercentage}}%</div>
+				<div class="upload-progress-bar-bg">
+					<div class="upload-progress-bar" :style="this.getProgressBarStyle()"/>
+				</div>
+			</div>
+
+			<input type="file" ref="fileInput" @change="handleFileChange" style="display: none" accept="image/png, image/jpeg">
+		</div>
 
 		<div class="feedback-btn-container" v-if="this.stepFlow.length > 0">
 			<div class="feedback-last-step" @click="onLastStep()">上一步</div>
@@ -34,13 +50,21 @@
 <script>
 
 import {questionTree} from "@/utils/constants";
+import {showToast, uploadFile} from "@/utils/methods";
 
 export default {
 	name: "CreateFeedbackPage",
 	components: {},
+	mounted() {
+		this.ticketImageList = []
+		this.ticketId = null
+	},
 	data() {
 		return {
-			stepFlow: []
+			stepFlow: [],
+			ticketImageList: [],
+			inUploadingImage: false,
+			uploadingProgressPercentage: 0
 		}
 	},
 	computed: {
@@ -58,6 +82,11 @@ export default {
 		}
 	},
 	methods: {
+		getProgressBarStyle() {
+			return {
+				'width': this.uploadingProgressPercentage + '%'
+			}
+		},
 		onTopicClicked(item) {
 			if (!this.stepFlow) {
 				this.stepFlow = []
@@ -74,7 +103,40 @@ export default {
 
 			return !this.getCurrentSelectedItem.next;
 
-
+		},
+		onUploadImage() {
+			if (this.ticketImageList.length >= 4) {
+				showToast('达到工单图片上传上限')
+				return
+			}
+			this.$refs.fileInput.click();
+		},
+		async handleFileChange(event) {
+			const file = event.target.files[0];
+			if (file) {
+				const formData = new FormData();
+				formData.append('file', file);
+				formData.append('ticketId', this.ticketId);
+				this.inUploadingImage = true
+				await uploadFile('airport/ticket/uploadImage', formData, this.updateUploadImageInProgress, this.updateUploadImageSuccess, this.updateUploadImageFailed)
+			}
+		},
+		updateUploadImageInProgress(percentage) {
+			this.uploadingProgressPercentage = percentage
+		},
+		updateUploadImageSuccess(data) {
+			showToast('上传成功')
+			this.inUploadingImage = false
+			if (data?.msg?.ticketId) {
+				this.ticketId = data?.msg?.ticketId
+			}
+			if (data?.msg?.imageUrlList) {
+				this.ticketImageList = data?.msg?.imageUrlList
+			}
+		},
+		updateUploadImageFailed() {
+			showToast('上传失败')
+			this.inUploadingImage = false
 		}
 	}
 }
@@ -155,6 +217,7 @@ hr {
 	width: 100%;
 	text-align: start;
 	color: rgba(230, 213, 184, 1);
+	font-size: 16px;
 	white-space: pre-wrap;
 }
 
@@ -203,7 +266,7 @@ textarea:-moz-placeholder { /* Firefox 18- */
 	flex-direction: row;
 	justify-content: space-between;
 	align-items: center;
-	margin: 8px 0;
+	margin-top: 16px;
 }
 .feedback-last-step{
 	color: rgba(230, 213, 184, 1);
@@ -235,6 +298,69 @@ textarea:-moz-placeholder { /* Firefox 18- */
 	display: flex;
 	flex-direction: column;
 	width: 100%;
+	margin-top: 8px;
+}
+
+.feedback-add-attachments-label{
+	color: rgba(230, 213, 184, 1);
+	font-size: 16px;
+	width: 100%;
+	text-align: start;
+}
+
+.upload-btn-container-image{
+	width: 32px;
+}
+
+.upload-btn-container-image-uploaded{
+	max-width: 100%;
+	max-height: 100%;
+}
+
+.upload-btn-container {
+	border: 1px solid #E6D5B8;
+	width: 96px;
+	height: 96px;
+	margin: 0.6em 0;
+	border-radius: 0.2em;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	cursor: pointer;
+	padding: 0.4em;
+	box-sizing: border-box;
+}
+
+.upload-btn-container-text{
+	color: #E6D5B8;
+	font-size: 14px;
+}
+
+.upload-progress-bar-container{
+	display: flex;
+	width: 100%;
+	flex-direction: column;
+	align-items: center;
+}
+
+.upload-progress-text{
+	color: #E6D5B8;
+}
+
+.upload-progress-bar-bg{
+	width: 100%;
+	height: 5px;
+	background-color: #695b44;
+	position: relative;
+}
+
+.upload-progress-bar{
+	position: absolute;
+	top: 0;
+	left: 0;
+	background-color: #E6D5B8;
+	height: 5px;
 }
 
 </style>

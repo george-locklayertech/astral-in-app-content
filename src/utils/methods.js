@@ -1,4 +1,10 @@
+import axios from "axios";
+
 const server = 'https://server.goalphacloud.com'
+let isLoading = false
+let loadingEle = null
+let toastBody = null
+
 async function getRequestAsync(url) {
 	const myHeaders = new Headers();
 	// myHeaders.append("User-Agent", "Apifox/1.0.0 (https://www.apifox.cn)");
@@ -58,8 +64,79 @@ async function postRequestAsync(url, data) {
 	return response.json()
 }
 
+function showToast(text) {
+	if (toastBody) {
+		document.body.removeChild(toastBody)
+		toastBody = null
+	}
+	toastBody = document.createElement("div");
+	toastBody.classList.add('sl-toast');
+	toastBody.innerText = text
+	document.body.append(toastBody)
+	const timeoutID = window.setTimeout(() => {
+		if (toastBody) {
+			document.body.removeChild(toastBody)
+			toastBody = null
+		}
+		window.clearTimeout(timeoutID)
+	}, 3000);
+}
+
+async function uploadFile(url, formData, uploadProgress, uploadSuccess, uploadFail) {
+	const sessionId = localStorage.getItem('sessionId');
+	if (!sessionId) {
+		return
+	}
+	showLoading()
+
+	axios.post(`${server}/${url}`, formData, {
+		headers: {
+			'Content-Type': 'multipart/form-data',
+			'sessionid': sessionId
+		},
+		onUploadProgress: function (progressEvent) {
+			// 计算上传进度的百分比
+			const percentCompleted = Math.round((progressEvent.loaded * 100) / progressEvent.total);
+			uploadProgress(percentCompleted)
+			// console.log(`Upload progress: ${percentCompleted}%`);
+			// 你可以在这里根据百分比来更新UI，例如进度条或者状态信息
+		}
+	}).then(response => {
+		uploadSuccess(response.data)
+	})
+		.catch(error => {
+			uploadFail()
+		}).finally(() => {
+		hideLoading()
+	});
+}
+
+function showLoading() {
+	if (isLoading === false) {
+		const loadingContainer = document.createElement("div")
+		loadingContainer.classList.add('loader-container')
+		let loadingBody = document.createElement("div")
+		loadingBody.classList.add('loader');
+		loadingContainer.append(loadingBody)
+		// toastBody.innerText = text
+		document.body.append(loadingContainer)
+		isLoading = true
+		loadingEle = loadingContainer
+	}
+
+}
+
+function hideLoading() {
+	if (loadingEle) {
+		document.body.removeChild(loadingEle)
+		isLoading = false
+		loadingEle = null
+	}
+}
 
 export {
 	getRequestAsync,
-	postRequestAsync
+	postRequestAsync,
+	showToast,
+	uploadFile
 }

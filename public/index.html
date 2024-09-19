@@ -1,17 +1,165 @@
 <!DOCTYPE html>
 <html lang="">
-  <head>
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width,initial-scale=1.0">
-    <link rel="icon" href="<%= BASE_URL %>favicon.ico">
-    <title>星云</title>
-  </head>
-  <body>
-    <noscript>
-      <strong>We're sorry but <%= htmlWebpackPlugin.options.title %> doesn't work properly without JavaScript enabled. Please enable it to continue.</strong>
-    </noscript>
-    <div id="app"></div>
-    <!-- built files will be auto injected -->
-  </body>
+<head>
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width,initial-scale=1.0">
+	<link rel="icon" href="<%= BASE_URL %>favicon.ico">
+	<title>星云加速</title>
+
+	<style>
+		/* 整个滚动条 */
+		::-webkit-scrollbar {
+			width: 8px; /* 或者对于水平滚动，可以用 height */
+		}
+
+		/* 滚动条轨道 */
+		::-webkit-scrollbar-track {
+			background: transparent;
+			z-index: 31;
+		}
+
+		/* 滚动条滑块 */
+		::-webkit-scrollbar-thumb {
+			background: rgba(255, 137, 0, 0.4);
+			border-radius: 4px;
+		}
+
+		/* 滚动条滑块悬停 */
+		::-webkit-scrollbar-thumb:hover {
+			background: rgba(255, 137, 0, 0.4);
+			border-radius: 4px;
+		}
+
+		@media (max-width: 900px) {
+			/* 整个滚动条 */
+			::-webkit-scrollbar {
+				width: 4px !important; /* 或者对于水平滚动，可以用 height */
+				z-index: 31;
+			}
+
+			::-webkit-scrollbar-thumb {
+				border-radius: 2px !important;
+				z-index: 31;
+			}
+
+			/* 滚动条滑块悬停 */
+			::-webkit-scrollbar-thumb:hover {
+				border-radius: 2px !important;
+				z-index: 31;
+			}
+		}
+
+		/* 如果您还希望滚动条的边框也是透明的，可以添加下面这行代码 */
+		::-webkit-scrollbar-track {
+			background-color: transparent;
+			border: none; /* 移除边框 */
+		}
+
+		.sl-toast {
+			position: fixed;
+			top: 0;
+			z-index: 101;
+			left: 50%;
+			transform: translate(-50%, -100%);
+			background-color: rgba(107, 96, 79, 1);
+			padding: 0.6em 2em;
+			font-size: 1.6em;
+			border-radius: 0.2em;
+			animation-name: toast-move;
+			animation-duration: 4s;
+			animation-timing-function: ease;
+			color: #E6D5B8;
+		}
+
+		@keyframes toast-move {
+			0% {
+				top: 0;
+			}
+			25% {
+				top: 5em;
+			}
+			100% {
+				top: 5em;
+			}
+		}
+
+		input:focus {
+			outline-width: 0;
+		}
+
+		::placeholder { /* Chrome, Firefox, Opera, Safari 10.1+ */
+			color: rgba(255, 137, 0, 0.4);
+			opacity: 1; /* Firefox */
+		}
+
+		:-ms-input-placeholder { /* Internet Explorer 10-11 */
+			color: rgba(255, 137, 0, 0.4);
+		}
+
+		::-ms-input-placeholder { /* Microsoft Edge */
+			color: rgba(255, 137, 0, 0.4);
+		}
+
+		.disable-select {
+			user-select: none; /* supported by Chrome and Opera */
+			-webkit-user-select: none; /* Safari */
+			-khtml-user-select: none; /* Konqueror HTML */
+			-moz-user-select: none; /* Firefox */
+			-ms-user-select: none; /* Internet Explorer/Edge */
+		}
+
+		.loadingContainer {
+			position: fixed;
+			top: 0;
+			bottom: 0;
+			right: 0;
+			left: 0;
+			background-color: rgba(0, 0, 0, 0.38);
+		}
+
+		.loadingText {
+			color: #FF8900;
+		}
+
+		.loader {
+			border: 1em solid #FF8900;
+			border-top: 1em solid transparent;
+			border-radius: 50%;
+			width: 8em;
+			height: 8em;
+			animation: spin 2s linear infinite;
+			position: absolute;
+			top: 50%;
+			right: 50%;
+		}
+
+		.loader-container {
+			width: 100vw;
+			height: 100vh;
+			position: fixed;
+			background-color: rgba(0, 0, 0, 0.7);
+			top: 0;
+			right: 0;
+			z-index: 1000;
+		}
+
+		@keyframes spin {
+			0% {
+				transform: translate(50%, -50%) rotate(0deg);
+			}
+			100% {
+				transform: translate(50%, -50%) rotate(360deg);
+			}
+		}
+	</style>
+</head>
+<body>
+<noscript>
+	<strong>We're sorry but <%= htmlWebpackPlugin.options.title %> doesn't work properly without JavaScript enabled.
+		Please enable it to continue.</strong>
+</noscript>
+<div id="app"></div>
+<!-- built files will be auto injected -->
+</body>
 </html>
