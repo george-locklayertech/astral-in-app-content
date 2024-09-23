@@ -1,36 +1,120 @@
 <template>
-	<div class="page-container">
-		<div class="feedback-btn" @click="onNewFeedback()">新建问题反馈</div>
+	<div class="page-container" v-if="this.canShowContent === true">
+		<div class="feedback-btn" @click="this.onNewFeedback()">新建问题反馈</div>
 
 		<div class="feedback-des-container">
 			<div class="feedback-des-title">我的反馈</div>
 			<div class="feedback-des-content">反馈问题处理时间：10:00~23:00（中国区时间），我们将 尽快回复您，请耐心等待，稍安勿躁。</div>
 		</div>
-		<div class="feedback-empty-container">
+		<div class="feedback-empty-container" v-if="this.topicList.length === 0">
 			<img class="feedback-empty-icon" src="../assets/empty.svg" alt="empty">
 			<div class="feedback-empty-text">空</div>
 		</div>
+		<div class="feedback-topic-list-container" v-else>
+			<div v-for="item in this.topicList" :key="item.item" class="feedback-topic-list-item-wrapper" @click="this.onTopicClicked(item.feedbackTopicId)">
+				<div class="feedback-topic-list-item">
+					<div class="feedback-topic-list-item-label">{{ this.getTopicLabel(item.userDescription) }}</div>
+					<div class="feedback-topic-list-item-state">状态：<span :style="this.getStateStyle(item)">{{ item.topicState }}</span></div>
+					<div class="feedback-topic-list-item-created-time">创建时间：{{ item.createdTimeString }}</div>
+					<div class="feedback-topic-list-item-update-time">更新时间：{{ item.updatedTimeString }}</div>
+				</div>
+				<div>
+					<img src="../assets/right-arrow.svg" alt="right arrow">
+				</div>
+			</div>
+		</div>
+	</div>
+	<div class="page-container" v-else>
+		参数错误
 	</div>
 </template>
 
 <script>
+import {verifyTicketSessionId, showLoading, hideLoading, postRequestAsync} from "@/utils/methods";
+
 export default {
 	name: "FeedbackPage",
 	components: {},
 	data() {
-		return {}
+		return {
+			topicList: [],
+			ticketSessionId: null,
+			canShowContent: true
+		}
+	},
+	async mounted () {
+		await this.initPage()
+		await this.getAllTopics()
 	},
 	methods: {
-		onRedirect(url) {
+		async initPage() {
+			showLoading()
+			try{
+				this.ticketSessionId = this.$route.query.id;
+				if (!this.ticketSessionId) {
+					this.canShowContent = false
+				} else {
+					const isSessionValid = await verifyTicketSessionId(this.ticketSessionId)
+					if (isSessionValid === false) {
+						this.canShowContent = false
+					}
+				}
+			} catch (e) {
+				console.log(e.message)
+			} finally {
+				hideLoading()
+			}
+
+		},
+		onTopicClicked(topicId) {
 			if (window.Android && typeof window.Android.onEvent === 'function') {
 				// 触发自定义事件
-				window.Android.onEvent('openBrowser', JSON.stringify({url: url}));
-			} else {
-				window.open(url, '_blank');
+				window.Android.onEvent('onTopicClicked', JSON.stringify({topicId: topicId}));
 			}
 		},
 		onNewFeedback() {
-			this.$router.push({ path: '/createFeedback' })
+			if (window.Android && typeof window.Android.onEvent === 'function') {
+				// 触发自定义事件
+				window.Android.onEvent('createFeedback', '');
+			} else {
+				this.$router.push({ path: '/createFeedback' })
+			}
+
+		},
+		async getAllTopics() {
+			const response = await postRequestAsync('customerServicePanel/getFeedbackTopicList', {
+				ticketSessionId: this.ticketSessionId
+			})
+			if (response && response?.code === 200) {
+				response.msg.sort((a, b) =>  b.updatedTimestamp - a.updatedTimestamp)
+				this.topicList = response.msg
+			}
+		},
+		getTopicLabel(text) {
+			if (!text) {
+				return ''
+			}
+			if (text.length <= 10) {
+				return text
+			}
+			return text.slice(0, 10) + '...'
+		},
+		getStateStyle(item) {
+			if (item.topicState === '等待回复') {
+				return {
+					'color': 'red'
+				}
+			}
+			if (item.topicState === '已回复') {
+				return {
+					'color': 'green'
+				}
+			}
+			if (item.topicState === 'closed') {
+				return {
+					'color': '#E6D5B8'
+				}
+			}
 		}
 	}
 }
@@ -87,4 +171,73 @@ export default {
 	font-size: 22px;
 	color: rgba(230, 213, 184, 0.8);
 }
+
+.feedback-topic-list-container{
+	width: 100%;
+	display: flex;
+	flex-direction: column;
+	flex: 1;
+	overflow-y: scroll;
+	margin-top: 1em;
+	
+}
+
+.feedback-topic-list-item{
+	width: 100%;
+	display: flex;
+	flex-direction: column;
+	color: var(--white-color);
+	align-items: start;
+}
+
+
+.feedback-topic-list-item-wrapper{
+	width: 100%;
+	display: flex;
+	flex-direction: row;
+	border: 1px solid rgba(230, 213, 184, 0.4);
+	border-radius: 0.3em;
+	box-sizing: border-box;
+	padding: 1em;
+	margin: 0.4em 0;
+	align-items: center;
+}
+
+.feedback-topic-list-item-wrapper:active {
+	background-color: rgba(230, 213, 184, 0.4);
+}
+
+.feedback-topic-list-item-label{
+	width: 100%;
+	font-size: 1.6em;
+	text-align: start;
+	line-height: 1;
+	margin-bottom: 0.4em;
+}
+
+.feedback-topic-list-item-state{
+	width: 100%;
+	font-size: 1.2em;
+	text-align: start;
+	line-height: 1;
+	margin-bottom: 0.4em;
+}
+
+.feedback-topic-list-item-created-time{
+	width: 100%;
+	font-size: 1.2em;
+	text-align: start;
+	line-height: 1;
+	color: rgba(230, 213, 184, 0.4);
+	margin-bottom: 0.4em;
+}
+
+.feedback-topic-list-item-update-time{
+	width: 100%;
+	font-size: 1.2em;
+	text-align: start;
+	line-height: 1;
+	color: rgba(230, 213, 184, 0.4);
+}
+
 </style>

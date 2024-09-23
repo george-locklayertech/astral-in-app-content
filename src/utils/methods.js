@@ -12,10 +12,10 @@ async function getRequestAsync(url) {
 	myHeaders.append("Accept", "*/*");
 	// myHeaders.append("Host", "124.220.215.2");
 	myHeaders.append("Connection", "keep-alive");
-	const sessionId = localStorage.getItem('sessionId')
-	if (sessionId) {
-		myHeaders.append("sessionId", sessionId);
-	}
+	// const sessionId = localStorage.getItem('sessionId')
+	// if (sessionId) {
+	// 	myHeaders.append("sessionId", sessionId);
+	// }
 
 	// Add cache-control headers to prevent caching
 	myHeaders.append("Cache-Control", "no-cache");
@@ -39,10 +39,10 @@ async function postRequestAsync(url, data) {
 	myHeaders.append("Content-Type", "application/json");
 	myHeaders.append("Accept", "*/*");
 	myHeaders.append("Connection", "keep-alive");
-	const sessionId = localStorage.getItem('sessionId')
-	if (sessionId) {
-		myHeaders.append("sessionId", sessionId);
-	}
+	// const sessionId = localStorage.getItem('sessionId')
+	// if (sessionId) {
+	// 	myHeaders.append("sessionId", sessionId);
+	// }
 
 	// Add cache-control headers to prevent caching
 	myHeaders.append("Cache-Control", "no-cache");
@@ -83,16 +83,15 @@ function showToast(text) {
 }
 
 async function uploadFile(url, formData, uploadProgress, uploadSuccess, uploadFail) {
-	const sessionId = localStorage.getItem('sessionId');
-	if (!sessionId) {
-		return
-	}
+	// const sessionId = localStorage.getItem('sessionId');
+	// if (!sessionId) {
+	// 	return
+	// }
 	showLoading()
 
 	axios.post(`${server}/${url}`, formData, {
 		headers: {
-			'Content-Type': 'multipart/form-data',
-			'sessionid': sessionId
+			'Content-Type': 'multipart/form-data'
 		},
 		onUploadProgress: function (progressEvent) {
 			// 计算上传进度的百分比
@@ -134,9 +133,51 @@ function hideLoading() {
 	}
 }
 
+async function verifyTicketSessionId (sessionId) {
+	const response = await postRequestAsync('customerServicePanel/verifyTicketSessionId', {ticketSessionId: sessionId})
+	if (response && response?.code === 200) {
+		return true
+	}
+	return false
+}
+
+function checkFile(file) {
+	// 获取文件名
+	const fileName = file.name;
+
+	// 获取文件大小（以字节为单位）
+	const fileSize = file.size;
+
+	// 获取文件后缀
+	const fileExtension = fileName.split('.').pop().toLowerCase();
+
+	// 设置允许的文件类型和最大文件大小（例如：5MB）
+	const allowedExtensions = ['jpg', 'jpeg', 'png'];
+	const maxFileSize = 5 * 1024 * 1024; // 5MB in bytes
+
+	// 检查文件类型
+	if (!allowedExtensions.includes(fileExtension)) {
+		console.log('不支持的文件类型');
+		return 'FILE_NOT_SUPPORT';
+	}
+
+	// 检查文件大小
+	if (fileSize > maxFileSize) {
+		console.log('文件大小超过限制');
+		return 'FILE_TOO_LARGE';
+	}
+
+	console.log('文件验证通过');
+	return 'PASS';
+}
+
 export {
 	getRequestAsync,
 	postRequestAsync,
 	showToast,
-	uploadFile
+	uploadFile,
+	verifyTicketSessionId,
+	checkFile,
+	showLoading,
+	hideLoading
 }
