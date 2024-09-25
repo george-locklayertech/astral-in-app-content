@@ -3,6 +3,8 @@ import WebListPage from './pages/WebList.vue';
 import FeedbackPage from './pages/FeedbackPage.vue';
 import CreateFeedbackPage from './pages/CreateFeedbackPage.vue';
 import ChatPage from './pages/ChatPage.vue';
+import ReferCodePage from './pages/ReferCodePage.vue';
+import ReferenceRecordPage from './pages/ReferenceRecordPage.vue';
 
 const router = createRouter({
 	history: createWebHistory(),
@@ -12,6 +14,8 @@ const router = createRouter({
 		{path: '/feedback', component: FeedbackPage, name: 'feedback'},
 		{path: '/createFeedback', component: CreateFeedbackPage, name: 'createFeedback'},
 		{path: '/chat', component: ChatPage, name: 'chat'},
+		{path: '/referCodePage', component: ReferCodePage, name: 'referCodePage'},
+		{path: '/referenceRecord', component: ReferenceRecordPage, name: 'referenceRecord'},
 		{
 			path: '/:pathMatch(.*)*',
 			redirect: '/' // 重定向到默认路径

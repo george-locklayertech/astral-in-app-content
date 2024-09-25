@@ -83,11 +83,11 @@ function showToast(text) {
 }
 
 async function uploadFile(url, formData, uploadProgress, uploadSuccess, uploadFail) {
-	// const sessionId = localStorage.getItem('sessionId');
-	// if (!sessionId) {
-	// 	return
-	// }
-	showLoading()
+	if (window.Android && typeof window.Android.onEvent === 'function') {
+		window.Android.onEvent('showLoading', JSON.stringify({tag: 'uploadFile'}))
+	} else {
+		showLoading()
+	}
 
 	axios.post(`${server}/${url}`, formData, {
 		headers: {
@@ -106,7 +106,11 @@ async function uploadFile(url, formData, uploadProgress, uploadSuccess, uploadFa
 		.catch(error => {
 			uploadFail()
 		}).finally(() => {
-		hideLoading()
+		if (window.Android && typeof window.Android.onEvent === 'function') {
+			window.Android.onEvent('hideLoading', JSON.stringify({tag: 'uploadFile'}))
+		} else {
+			hideLoading()
+		}
 	});
 }
 
@@ -133,7 +137,7 @@ function hideLoading() {
 	}
 }
 
-async function verifyTicketSessionId (sessionId) {
+async function verifyTicketSessionId(sessionId) {
 	const response = await postRequestAsync('customerServicePanel/verifyTicketSessionId', {ticketSessionId: sessionId})
 	if (response && response?.code === 200) {
 		return true

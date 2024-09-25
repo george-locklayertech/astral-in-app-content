@@ -33,8 +33,10 @@
 			<div class="uploaded-images-container">
 				<template v-for="item in this.ticketImageList" :key="item">
 					<div class="uploaded-image-container">
-						<img class="uploaded-delete-image" src="../assets/close.svg" alt="delete img" @click="this.onDeleteImage(item)">
-						<img class="upload-btn-container-image-uploaded" :src="item" alt="uploaded" @click="this.onImageClicked(item)"/>
+						<img class="uploaded-delete-image" src="../assets/close.svg" alt="delete img"
+						     @click="this.onDeleteImage(item)">
+						<img class="upload-btn-container-image-uploaded" :src="item" alt="uploaded"
+						     @click="this.onImageClicked(item)"/>
 					</div>
 				</template>
 			</div>
@@ -61,7 +63,8 @@
 		</div>
 
 		<ImageViewer v-if="this.showImage === true" :imageUrl="this.imageUrl" @close="this.onImageViewerClosed()"/>
-		<ConfirmModal v-if="this.showConfirmModal === true" :confirmText="'确认删除图片？'" @confirm="this.confirmDeleteImage()" @cancel="this.onModalCancel()"/>
+		<ConfirmModal v-if="this.showConfirmModal === true" :confirmText="'确认删除图片？'"
+		              @confirm="this.confirmDeleteImage()" @cancel="this.onModalCancel()"/>
 	</div>
 	<div class="page-container" v-else>
 		参数错误
@@ -70,7 +73,15 @@
 <script>
 
 import {questionTree} from "@/utils/constants";
-import {showToast, uploadFile, verifyTicketSessionId, checkFile, postRequestAsync} from "@/utils/methods";
+import {
+	showToast,
+	uploadFile,
+	verifyTicketSessionId,
+	checkFile,
+	postRequestAsync,
+	hideLoading,
+	showLoading
+} from "@/utils/methods";
 import ImageViewer from "@/components/ImageViewer.vue";
 import ConfirmModal from "@/components/ConfirmModal.vue";
 
@@ -112,18 +123,33 @@ export default {
 	},
 	methods: {
 		async initPage(isNew = true) {
-			this.ticketImageList = []
-			this.ticketId = null
-			this.ticketContent = ''
-			if (isNew === true) {
-				this.ticketSessionId = this.$route.query.id;
-				if (!this.ticketSessionId) {
-					this.canShowContent = false
-				} else {
-					const isSessionValid = await verifyTicketSessionId(this.ticketSessionId)
-					if (isSessionValid === false) {
+			if (window.Android && typeof window.Android.onEvent === 'function') {
+				window.Android.onEvent('showLoading', JSON.stringify({tag: 'initPage'}))
+			} else {
+				showLoading()
+			}
+			try {
+				this.ticketImageList = []
+				this.ticketId = null
+				this.ticketContent = ''
+				if (isNew === true) {
+					this.ticketSessionId = this.$route.query.id;
+					if (!this.ticketSessionId) {
 						this.canShowContent = false
+					} else {
+						const isSessionValid = await verifyTicketSessionId(this.ticketSessionId)
+						if (isSessionValid === false) {
+							this.canShowContent = false
+						}
 					}
+				}
+			} catch (e) {
+				console.log(e.message)
+			} finally {
+				if (window.Android && typeof window.Android.onEvent === 'function') {
+					window.Android.onEvent('hideLoading', JSON.stringify({tag: 'initPage'}))
+				} else {
+					hideLoading()
 				}
 			}
 
@@ -282,7 +308,7 @@ export default {
 				}
 				this.showConfirmModal = false
 
-			} else{
+			} else {
 				if (window.Android && typeof window.Android.onEvent === 'function') {
 					window.Android.onEvent('imageDeleteFail', '')
 				} else {
@@ -495,7 +521,7 @@ textarea:-moz-placeholder { /* Firefox 18- */
 	height: 5px;
 }
 
-.uploaded-delete-image{
+.uploaded-delete-image {
 	position: absolute;
 	top: 0.2em;
 	right: 0.2em;

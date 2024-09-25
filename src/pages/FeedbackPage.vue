@@ -48,7 +48,11 @@ export default {
 	},
 	methods: {
 		async initPage() {
-			showLoading()
+			if (window.Android && typeof window.Android.onEvent === 'function') {
+				window.Android.onEvent('showLoading', JSON.stringify({tag: 'initPage'}))
+			} else {
+				showLoading()
+			}
 			try{
 				this.ticketSessionId = this.$route.query.id;
 				if (!this.ticketSessionId) {
@@ -62,7 +66,11 @@ export default {
 			} catch (e) {
 				console.log(e.message)
 			} finally {
-				hideLoading()
+				if (window.Android && typeof window.Android.onEvent === 'function') {
+					window.Android.onEvent('hideLoading', JSON.stringify({tag: 'initPage'}))
+				} else {
+					hideLoading()
+				}
 			}
 
 		},
@@ -82,12 +90,23 @@ export default {
 
 		},
 		async getAllTopics() {
+			if (window.Android && typeof window.Android.onEvent === 'function') {
+				window.Android.onEvent('showLoading', JSON.stringify({tag: 'getAllTopics'}))
+			} else {
+				showLoading()
+			}
 			const response = await postRequestAsync('customerServicePanel/getFeedbackTopicList', {
 				ticketSessionId: this.ticketSessionId
 			})
 			if (response && response?.code === 200) {
 				response.msg.sort((a, b) =>  b.updatedTimestamp - a.updatedTimestamp)
 				this.topicList = response.msg
+			}
+
+			if (window.Android && typeof window.Android.onEvent === 'function') {
+				window.Android.onEvent('hideLoading', JSON.stringify({tag: 'getAllTopics'}))
+			} else {
+				hideLoading()
 			}
 		},
 		getTopicLabel(text) {

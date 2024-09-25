@@ -74,7 +74,11 @@ export default {
 	},
 	methods: {
 		async initPage() {
-			showLoading()
+			if (window.Android && typeof window.Android.onEvent === 'function') {
+				window.Android.onEvent('showLoading', JSON.stringify({tag: 'initPage'}))
+			} else {
+				showLoading()
+			}
 			try {
 				this.ticketSessionId = this.$route.query.id;
 				if (!this.ticketSessionId) {
@@ -93,11 +97,20 @@ export default {
 			} catch (e) {
 				console.log(e.message)
 			} finally {
-				hideLoading()
+				if (window.Android && typeof window.Android.onEvent === 'function') {
+					window.Android.onEvent('hideLoading', JSON.stringify({tag: 'initPage'}))
+				} else {
+					hideLoading()
+				}
 			}
 
 		},
 		async getFeedbackDetail() {
+			if (window.Android && typeof window.Android.onEvent === 'function') {
+				window.Android.onEvent('showLoading', JSON.stringify({tag: 'getFeedbackDetail'}))
+			} else {
+				showLoading()
+			}
 			const response = await postRequestAsync('customerServicePanel/getFeedbackTopicDetail', {
 				ticketSessionId: this.ticketSessionId,
 				feedbackTopicId: this.feedbackTopicId
@@ -105,6 +118,11 @@ export default {
 			if (response && response?.code === 200) {
 				this.chatList = response.msg.chatList
 				this.topicRecord = response.msg.topicRecord
+			}
+			if (window.Android && typeof window.Android.onEvent === 'function') {
+				window.Android.onEvent('hideLoading', JSON.stringify({tag: 'getFeedbackDetail'}))
+			} else {
+				hideLoading()
 			}
 		},
 		getStateStyle(item) {
@@ -131,7 +149,11 @@ export default {
 		},
 		async onSendChat() {
 			try {
-				showLoading()
+				if (window.Android && typeof window.Android.onEvent === 'function') {
+					window.Android.onEvent('showLoading', JSON.stringify({tag: 'onSendChat'}))
+				} else {
+					showLoading()
+				}
 				const response = await postRequestAsync('customerServicePanel/sendClientFeedback', {
 					ticketSessionId: this.ticketSessionId,
 					feedbackTopicId: this.feedbackTopicId,
@@ -158,7 +180,12 @@ export default {
 			} catch (e) {
 				console.log(e.message)
 			} finally {
-				hideLoading()
+
+				if (window.Android && typeof window.Android.onEvent === 'function') {
+					window.Android.onEvent('hideLoading', JSON.stringify({tag: 'onSendChat'}))
+				} else {
+					hideLoading()
+				}
 			}
 		},
 		checkScrollAndScrollToBottom() {

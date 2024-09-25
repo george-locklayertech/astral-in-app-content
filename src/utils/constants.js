@@ -515,7 +515,8 @@ const questionTree = [
 		isRequired: true
 	}
 ]
-
+const timezone = 'Asia/Shanghai';
 export {
-	questionTree
+	questionTree,
+	timezone
 }

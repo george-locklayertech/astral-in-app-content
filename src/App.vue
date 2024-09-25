@@ -14,7 +14,7 @@ export default {
 
 <style>
 :root {
-	--primary-color: #FF8900;
+	--primary-color: #ff8900;
 	--background-color: #1f1f35;
 	--white-color: rgb(230, 213, 184);
 	--red-color: #e45826;
@@ -35,7 +35,7 @@ body {
 	right: 0;
 	left: 0;
 	bottom: 0;
-	background-color: var(--background-color);
+	background-color: var(--background-color) !important;
 }
 
 .page-container {
@@ -113,4 +113,30 @@ body {
 	max-width: 100%;
 	max-height: 100%;
 }
+
+.ant-pagination-prev .ant-pagination-item-link, .ant-pagination-next .ant-pagination-item-link {
+	background: transparent !important;
+	border: 1px solid #E6D5B8 !important;
+	color: #E6D5B8 !important;
+}
+
+.ant-pagination-jump-prev .ant-pagination-item-container .ant-pagination-item-ellipsis, .ant-pagination-jump-next .ant-pagination-item-container .ant-pagination-item-ellipsis {
+	color: #E6D5B8 !important;
+}
+
+.ant-pagination-item a {
+	color: #E6D5B8 !important;
+}
+
+.ant-pagination-item-active a {
+	background-color: #E6D5B8 !important;
+	color: #2c3e50 !important;;
+}
+
+.ant-pagination-item {
+	background: transparent !important;
+	border: 1px solid #E6D5B8 !important;
+	color: #E6D5B8 !important;
+}
+
 </style>
