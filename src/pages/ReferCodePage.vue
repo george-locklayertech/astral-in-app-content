@@ -104,11 +104,11 @@ export default {
 		},
 		copyReferLink() {
 			if (window.Android && typeof window.Android.onEvent === 'function') {
-				// 触发自定义事件
-				window.Android.onEvent('copyReferLink', JSON.stringify({referLink: this.referLink}));
+				window.Android.onEvent('showToast', JSON.stringify({msg: '复制分享链接'}))
 			} else {
 				showToast('复制分享链接')
 			}
+
 		}
 	}
 }

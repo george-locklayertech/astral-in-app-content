@@ -162,7 +162,7 @@ export default {
 				if (response && response?.code === 200) {
 
 					if (window.Android && typeof window.Android.onEvent === 'function') {
-						window.Android.onEvent('chatSendSuccess', '')
+						window.Android.onEvent('showToast', JSON.stringify({msg: '发送成功'}))
 					} else {
 						showToast('发送成功')
 					}
@@ -174,7 +174,11 @@ export default {
 					if (window.Android && typeof window.Android.onEvent === 'function') {
 						window.Android.onEvent('chatSendFail', '')
 					} else {
-						showToast('发送失败')
+						if (window.Android && typeof window.Android.onEvent === 'function') {
+							window.Android.onEvent('showToast', JSON.stringify({msg: '发送失败'}))
+						} else {
+							showToast('发送失败')
+						}
 					}
 				}
 			} catch (e) {
@@ -234,20 +238,20 @@ export default {
 }
 
 .chat-page-header-label {
-	font-size: 1.4em;
+	font-size: 1.2em;
 	color: rgb(230, 213, 184, 0.6);
 	line-height: 1;
 	margin-bottom: 0.4em;
 }
 
 .chat-page-topic-label {
-	font-size: 1.6em;
+	font-size: 1.4em;
 	color: var(--white-color);
 	line-height: 1;
 }
 
 .chat-page-header-content {
-	font-size: 1.6em;
+	font-size: 1.4em;
 	color: var(--white-color);
 	line-height: 1.2;
 	margin-bottom: 0.4em;
@@ -263,7 +267,7 @@ export default {
 }
 
 .breadcrumb-label-topic {
-	font-size: 1.6em !important;
+	font-size: 1.4em !important;
 }
 
 .breadcrumb-divider-topic {
@@ -292,7 +296,7 @@ textarea {
 	background-color: transparent;
 	border: 1px solid rgba(255, 137, 0, 1);
 	border-radius: 4px;
-	font-size: 16px;
+	font-size: 1.4em;
 	color: rgba(255, 137, 0, 1);
 	min-height: 6em;
 }

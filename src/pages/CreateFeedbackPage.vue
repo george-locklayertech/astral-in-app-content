@@ -179,7 +179,11 @@ export default {
 		},
 		onUploadImage() {
 			if (this.ticketImageList.length >= 4) {
-				showToast('达到工单图片上传上限')
+				if (window.Android && typeof window.Android.onEvent === 'function') {
+					window.Android.onEvent('showToast', JSON.stringify({msg: '达到工单图片上传上限'}))
+				} else {
+					showToast('达到工单图片上传上限')
+				}
 				return
 			}
 			this.$refs.fileInput.click();
@@ -193,11 +197,19 @@ export default {
 			const verifyResult = checkFile(file)
 
 			if (verifyResult === 'FILE_NOT_SUPPORT') {
-				showToast('支持的文件类型：png, jpg')
+				if (window.Android && typeof window.Android.onEvent === 'function') {
+					window.Android.onEvent('showToast', JSON.stringify({msg: '支持的文件类型：png, jpg'}))
+				} else {
+					showToast('支持的文件类型：png, jpg')
+				}
 				return
 			}
 			if (verifyResult === 'FILE_TOO_LARGE') {
-				showToast('文件不大于5M')
+				if (window.Android && typeof window.Android.onEvent === 'function') {
+					window.Android.onEvent('showToast', JSON.stringify({msg: '文件不大于5M'}))
+				} else {
+					showToast('文件不大于5M')
+				}
 				return
 			}
 
@@ -214,7 +226,11 @@ export default {
 			this.uploadingProgressPercentage = percentage
 		},
 		updateUploadImageSuccess(data) {
-			showToast('上传成功')
+			if (window.Android && typeof window.Android.onEvent === 'function') {
+				window.Android.onEvent('showToast', JSON.stringify({msg: '上传成功'}))
+			} else {
+				showToast('上传成功')
+			}
 			this.inUploadingImage = false
 			if (data?.msg?.ticketId) {
 				this.ticketId = data?.msg?.ticketId
@@ -224,16 +240,28 @@ export default {
 			}
 		},
 		updateUploadImageFailed() {
-			showToast('上传失败')
+			if (window.Android && typeof window.Android.onEvent === 'function') {
+				window.Android.onEvent('showToast', JSON.stringify({msg: '上传失败'}))
+			} else {
+				showToast('上传失败')
+			}
 			this.inUploadingImage = false
 		},
 		async onSubmitFeedback() {
 			if (!this.ticketSessionId) {
-				showToast('参数错误')
+				if (window.Android && typeof window.Android.onEvent === 'function') {
+					window.Android.onEvent('showToast', JSON.stringify({msg: '参数错误'}))
+				} else {
+					showToast('参数错误')
+				}
 				return
 			}
 			if (!this.ticketContent) {
-				showToast('反馈信息不能为空')
+				if (window.Android && typeof window.Android.onEvent === 'function') {
+					window.Android.onEvent('showToast', JSON.stringify({msg: '反馈信息不能为空'}))
+				} else {
+					showToast('反馈信息不能为空')
+				}
 				return
 			}
 
@@ -256,7 +284,11 @@ export default {
 				if (window.Android && typeof window.Android.onEvent === 'function') {
 					window.Android.onEvent('feedbackSubmitSuccess', '')
 				} else {
-					showToast('提交成功')
+					if (window.Android && typeof window.Android.onEvent === 'function') {
+						window.Android.onEvent('showToast', JSON.stringify({msg: '提交成功'}))
+					} else {
+						showToast('提交成功')
+					}
 				}
 
 				return
@@ -265,10 +297,12 @@ export default {
 			if (window.Android && typeof window.Android.onEvent === 'function') {
 				window.Android.onEvent('feedbackSubmitFail', '')
 			} else {
-				showToast('提交失败')
+				if (window.Android && typeof window.Android.onEvent === 'function') {
+					window.Android.onEvent('showToast', JSON.stringify({msg: '提交失败'}))
+				} else {
+					showToast('提交失败')
+				}
 			}
-
-			//
 		},
 		onImageClicked(imageUrl) {
 			if (!imageUrl) {
@@ -304,7 +338,11 @@ export default {
 				if (window.Android && typeof window.Android.onEvent === 'function') {
 					window.Android.onEvent('imageDeleteSuccess', '')
 				} else {
-					showToast('删除成功')
+					if (window.Android && typeof window.Android.onEvent === 'function') {
+						window.Android.onEvent('showToast', JSON.stringify({msg: '删除成功'}))
+					} else {
+						showToast('删除成功')
+					}
 				}
 				this.showConfirmModal = false
 
@@ -312,7 +350,11 @@ export default {
 				if (window.Android && typeof window.Android.onEvent === 'function') {
 					window.Android.onEvent('imageDeleteFail', '')
 				} else {
-					showToast('删除失败')
+					if (window.Android && typeof window.Android.onEvent === 'function') {
+						window.Android.onEvent('showToast', JSON.stringify({msg: '删除失败'}))
+					} else {
+						showToast('删除失败')
+					}
 				}
 			}
 		}

@@ -42,7 +42,7 @@ export default {
 	display: flex;
 	flex-direction: row;
 	align-items: start;
-	margin-bottom: 1.6em;
+	margin-bottom: 1.4em;
 }
 
 .chat-msg-container-user {
@@ -50,7 +50,7 @@ export default {
 	display: flex;
 	flex-direction: row;
 	align-items: start;
-	margin-bottom: 1.6em;
+	margin-bottom: 1.4em;
 	justify-content: flex-end;
 }
 
@@ -61,27 +61,27 @@ export default {
 }
 
 .chat-msg-icon {
-	width: 4em;
+	width: 3em;
 }
 
 .chat-msg-icon-text {
-	font-size: 1.2em;
+	font-size: 1em;
 	line-height: 1;
 	margin-top: 0.2em;
 }
 
 .chat-msg-content {
-	font-size: 1.6em;
+	font-size: 1.4em;
 	background-color: rgba(230, 213, 184, 0.4);
 	text-align: start;
-	padding: 0.4em;
-	border-radius: 0.2em;
+	padding: 0.3em;
+	border-radius: 0.1em;
 }
 
 .chat-msg-content-container-cs {
 	display: flex;
 	flex-direction: column;
-	margin-left: 0.6em;
+	margin-left: 0.4em;
 }
 
 
@@ -89,18 +89,18 @@ export default {
 .chat-msg-content-container-user {
 	display: flex;
 	flex-direction: column;
-	margin-right: 0.6em;
+	margin-right: 0.4em;
 }
 
 .chat-msg-time {
 	font-size: 1em;
-	margin-top: 0.4em;
+	margin-top: 0.2em;
 	color: rgba(230, 213, 184, 0.4);
 }
 
 .chat-msg-time-user{
 	font-size: 1em;
-	margin-top: 0.4em;
+	margin-top: 0.2em;
 	width: 100%;
 	text-align: right;
 	color: rgba(230, 213, 184, 0.4);
