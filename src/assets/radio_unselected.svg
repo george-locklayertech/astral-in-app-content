@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg width="100%" height="100%" viewBox="0 0 64 64" version="1.1" xmlns="http://www.w3.org/2000/svg"
+     xml:space="preserve"
+     style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2;">
+    <path d="M31.681,5.116C16.581,5.116 4.226,17.47 4.226,32.57C4.226,47.67 16.581,60.025 31.681,60.025C46.781,60.025 59.135,47.67 59.135,32.57C59.135,17.47 46.78,5.116 31.681,5.116ZM31.681,57.279C17.953,57.279 6.971,46.297 6.971,32.57C6.971,18.843 17.953,7.861 31.681,7.861C45.408,7.861 56.39,18.843 56.39,32.57C56.39,46.297 45.408,57.279 31.681,57.279Z"
+          style="fill:rgb(246,140,0);fill-rule:nonzero;"/>
+</svg>

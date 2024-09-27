@@ -74,12 +74,12 @@ export default {
 	},
 	methods: {
 		async initPage() {
-			if (window.Android && typeof window.Android.onEvent === 'function') {
-				window.Android.onEvent('showLoading', JSON.stringify({tag: 'initPage'}))
-			} else {
-				showLoading()
-			}
 			try {
+				if (window.Android && typeof window.Android.onEvent === 'function') {
+					window.Android.onEvent('showLoading', JSON.stringify({tag: 'initPage'}))
+				} else {
+					showLoading()
+				}
 				this.ticketSessionId = this.$route.query.id;
 				if (!this.ticketSessionId) {
 					this.canShowContent = false
@@ -94,8 +94,6 @@ export default {
 						this.canShowContent = false
 					}
 				}
-			} catch (e) {
-				console.log(e.message)
 			} finally {
 				if (window.Android && typeof window.Android.onEvent === 'function') {
 					window.Android.onEvent('hideLoading', JSON.stringify({tag: 'initPage'}))
@@ -106,24 +104,29 @@ export default {
 
 		},
 		async getFeedbackDetail() {
-			if (window.Android && typeof window.Android.onEvent === 'function') {
-				window.Android.onEvent('showLoading', JSON.stringify({tag: 'getFeedbackDetail'}))
-			} else {
-				showLoading()
+			try {
+				if (window.Android && typeof window.Android.onEvent === 'function') {
+					window.Android.onEvent('showLoading', JSON.stringify({tag: 'getFeedbackDetail'}))
+				} else {
+					showLoading()
+				}
+				const response = await postRequestAsync('customerServicePanel/getFeedbackTopicDetail', {
+					ticketSessionId: this.ticketSessionId,
+					feedbackTopicId: this.feedbackTopicId
+				})
+				if (response && response?.code === 200) {
+					this.chatList = response.msg.chatList
+					this.topicRecord = response.msg.topicRecord
+				}
+
+			} finally {
+				if (window.Android && typeof window.Android.onEvent === 'function') {
+					window.Android.onEvent('hideLoading', JSON.stringify({tag: 'getFeedbackDetail'}))
+				} else {
+					hideLoading()
+				}
 			}
-			const response = await postRequestAsync('customerServicePanel/getFeedbackTopicDetail', {
-				ticketSessionId: this.ticketSessionId,
-				feedbackTopicId: this.feedbackTopicId
-			})
-			if (response && response?.code === 200) {
-				this.chatList = response.msg.chatList
-				this.topicRecord = response.msg.topicRecord
-			}
-			if (window.Android && typeof window.Android.onEvent === 'function') {
-				window.Android.onEvent('hideLoading', JSON.stringify({tag: 'getFeedbackDetail'}))
-			} else {
-				hideLoading()
-			}
+
 		},
 		getStateStyle(item) {
 			if (!item) {
@@ -181,8 +184,6 @@ export default {
 						}
 					}
 				}
-			} catch (e) {
-				console.log(e.message)
 			} finally {
 
 				if (window.Android && typeof window.Android.onEvent === 'function') {

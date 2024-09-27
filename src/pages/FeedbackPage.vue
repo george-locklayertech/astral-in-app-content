@@ -90,24 +90,29 @@ export default {
 
 		},
 		async getAllTopics() {
-			if (window.Android && typeof window.Android.onEvent === 'function') {
-				window.Android.onEvent('showLoading', JSON.stringify({tag: 'getAllTopics'}))
-			} else {
-				showLoading()
-			}
-			const response = await postRequestAsync('customerServicePanel/getFeedbackTopicList', {
-				ticketSessionId: this.ticketSessionId
-			})
-			if (response && response?.code === 200) {
-				response.msg.sort((a, b) =>  b.updatedTimestamp - a.updatedTimestamp)
-				this.topicList = response.msg
+			try {
+				if (window.Android && typeof window.Android.onEvent === 'function') {
+					window.Android.onEvent('showLoading', JSON.stringify({tag: 'getAllTopics'}))
+				} else {
+					showLoading()
+				}
+				const response = await postRequestAsync('customerServicePanel/getFeedbackTopicList', {
+					ticketSessionId: this.ticketSessionId
+				})
+				if (response && response?.code === 200) {
+					response.msg.sort((a, b) =>  b.updatedTimestamp - a.updatedTimestamp)
+					this.topicList = response.msg
+				}
+
+			} finally {
+
+				if (window.Android && typeof window.Android.onEvent === 'function') {
+					window.Android.onEvent('hideLoading', JSON.stringify({tag: 'getAllTopics'}))
+				} else {
+					hideLoading()
+				}
 			}
 
-			if (window.Android && typeof window.Android.onEvent === 'function') {
-				window.Android.onEvent('hideLoading', JSON.stringify({tag: 'getAllTopics'}))
-			} else {
-				hideLoading()
-			}
 		},
 		getTopicLabel(text) {
 			if (!text) {

@@ -272,37 +272,50 @@ export default {
 					label: item.label
 				})
 			}
+			try {
+				if (window.Android && typeof window.Android.onEvent === 'function') {
+					window.Android.onEvent('showLoading', JSON.stringify({tag: 'onSubmitFeedback'}))
+				} else {
+					showLoading()
+				}
+				const response = await postRequestAsync('customerServicePanel/createFeedbackTopic', {
+					ticketSessionId: this.ticketSessionId,
+					ticketId: this.ticketId,
+					feedbackContent: this.ticketContent,
+					topicType: topicType
+				})
+				if (response && response?.code === 200) {
 
-			const response = await postRequestAsync('customerServicePanel/createFeedbackTopic', {
-				ticketSessionId: this.ticketSessionId,
-				ticketId: this.ticketId,
-				feedbackContent: this.ticketContent,
-				topicType: topicType
-			})
-			if (response && response?.code === 200) {
+					if (window.Android && typeof window.Android.onEvent === 'function') {
+						window.Android.onEvent('feedbackSubmitSuccess', '')
+					} else {
+						if (window.Android && typeof window.Android.onEvent === 'function') {
+							window.Android.onEvent('showToast', JSON.stringify({msg: '提交成功'}))
+						} else {
+							showToast('提交成功')
+						}
+					}
+
+					return
+				}
 
 				if (window.Android && typeof window.Android.onEvent === 'function') {
-					window.Android.onEvent('feedbackSubmitSuccess', '')
+					window.Android.onEvent('feedbackSubmitFail', '')
 				} else {
 					if (window.Android && typeof window.Android.onEvent === 'function') {
-						window.Android.onEvent('showToast', JSON.stringify({msg: '提交成功'}))
+						window.Android.onEvent('showToast', JSON.stringify({msg: '提交失败'}))
 					} else {
-						showToast('提交成功')
+						showToast('提交失败')
 					}
 				}
-
-				return
-			}
-
-			if (window.Android && typeof window.Android.onEvent === 'function') {
-				window.Android.onEvent('feedbackSubmitFail', '')
-			} else {
+			} finally {
 				if (window.Android && typeof window.Android.onEvent === 'function') {
-					window.Android.onEvent('showToast', JSON.stringify({msg: '提交失败'}))
+					window.Android.onEvent('hideLoading', JSON.stringify({tag: 'onSubmitFeedback'}))
 				} else {
-					showToast('提交失败')
+					hideLoading()
 				}
 			}
+
 		},
 		onImageClicked(imageUrl) {
 			if (!imageUrl) {
@@ -326,37 +339,51 @@ export default {
 			if (!this.waitForDeleteUrl) {
 				return
 			}
-			const response = await postRequestAsync('customerServicePanel/deleteFeedbackImage', {
-				ticketSessionId: this.ticketSessionId,
-				feedbackTopicId: this.ticketId,
-				imageUrl: this.waitForDeleteUrl
-			})
-			if (response && response?.code === 200) {
-
-				this.ticketImageList = response.msg
-
+			try {
 				if (window.Android && typeof window.Android.onEvent === 'function') {
-					window.Android.onEvent('imageDeleteSuccess', '')
+					window.Android.onEvent('showLoading', JSON.stringify({tag: 'confirmDeleteImage'}))
+				} else {
+					showLoading()
+				}
+				const response = await postRequestAsync('customerServicePanel/deleteFeedbackImage', {
+					ticketSessionId: this.ticketSessionId,
+					feedbackTopicId: this.ticketId,
+					imageUrl: this.waitForDeleteUrl
+				})
+				if (response && response?.code === 200) {
+
+					this.ticketImageList = response.msg
+
+					if (window.Android && typeof window.Android.onEvent === 'function') {
+						window.Android.onEvent('imageDeleteSuccess', '')
+					} else {
+						if (window.Android && typeof window.Android.onEvent === 'function') {
+							window.Android.onEvent('showToast', JSON.stringify({msg: '删除成功'}))
+						} else {
+							showToast('删除成功')
+						}
+					}
+					this.showConfirmModal = false
+
 				} else {
 					if (window.Android && typeof window.Android.onEvent === 'function') {
-						window.Android.onEvent('showToast', JSON.stringify({msg: '删除成功'}))
+						window.Android.onEvent('imageDeleteFail', '')
 					} else {
-						showToast('删除成功')
+						if (window.Android && typeof window.Android.onEvent === 'function') {
+							window.Android.onEvent('showToast', JSON.stringify({msg: '删除失败'}))
+						} else {
+							showToast('删除失败')
+						}
 					}
 				}
-				this.showConfirmModal = false
-
-			} else {
+			} finally {
 				if (window.Android && typeof window.Android.onEvent === 'function') {
-					window.Android.onEvent('imageDeleteFail', '')
+					window.Android.onEvent('hideLoading', JSON.stringify({tag: 'confirmDeleteImage'}))
 				} else {
-					if (window.Android && typeof window.Android.onEvent === 'function') {
-						window.Android.onEvent('showToast', JSON.stringify({msg: '删除失败'}))
-					} else {
-						showToast('删除失败')
-					}
+					hideLoading()
 				}
 			}
+
 		}
 	}
 }

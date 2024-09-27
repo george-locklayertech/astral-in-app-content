@@ -1,9 +1,10 @@
 <template>
 	<div class="confirm-modal-container">
 		<div class="confirm-box-container">
-			<div class="confirm-box-text-container">
+			<div class="confirm-box-text-container" v-if="!!this.confirmText">
 				{{ this.confirmText }}
 			</div>
+			<slot></slot>
 			<div class="confirm-box-btn-container">
 				<div class="cancel-btn" @click="this.onCancel()">取消</div>
 				<div class="confirm-btn" @click="this.onConfirm()">确认</div>
@@ -88,5 +89,9 @@ export default {
 	padding: 0.2em 0.4em;
 	line-height: 1;
 	font-size: 1.6em;
+}
+
+.cancel-btn:active, .confirm-btn:active {
+	transform: scale(0.9);
 }
 </style>

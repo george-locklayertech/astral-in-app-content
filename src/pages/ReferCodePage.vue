@@ -14,10 +14,14 @@
 			<div class="manual-title">使用指南</div>
 			<div class="manual-content">1. 将您的分享码发送给好友，您的好友在注册时输入分享码；</div>
 			<div class="manual-content">2. 您好友的试用时间将会翻倍；</div>
-			<div class="manual-content">3. 每当您的好友购买会员时长，您将获得购买时长的20%作为奖励，或以USDT方式提现至您的数字钱包。</div>
+			<div class="manual-content">3.
+				每当您的好友购买会员时长，您将获得购买时长的20%作为奖励，或以USDT方式提现至您的数字钱包。
+			</div>
 		</div>
 
-		<div class="open-reference-record-page" @click="this.onReferenceRecord()"><div class="open-reference-record-btn">查看分享记录</div> <img src="../assets/right-arrow-primary.svg" alt="right arrow primary"></div>
+		<div class="open-reference-record-page" @click="this.onReferenceRecord()">
+			<div class="open-reference-record-btn">查看分享记录</div>
+			<img src="../assets/right-arrow-primary.svg" alt="right arrow primary"></div>
 	</div>
 	<div class="page-container" v-else>
 		参数错误
@@ -48,7 +52,7 @@ export default {
 			} else {
 				showLoading()
 			}
-			try{
+			try {
 				this.ticketSessionId = this.$route.query.id;
 				if (!this.ticketSessionId) {
 					this.canShowContent = false
@@ -69,24 +73,29 @@ export default {
 			}
 
 		},
-		async getReferInfo () {
-			if (window.Android && typeof window.Android.onEvent === 'function') {
-				window.Android.onEvent('showLoading', JSON.stringify({tag: 'getReferInfo'}))
-			} else {
-				showLoading()
+		async getReferInfo() {
+			try {
+				if (window.Android && typeof window.Android.onEvent === 'function') {
+					window.Android.onEvent('showLoading', JSON.stringify({tag: 'getReferInfo'}))
+				} else {
+					showLoading()
+				}
+				const response = await postRequestAsync('customerServicePanel/getReferInfo', {
+					ticketSessionId: this.ticketSessionId
+				})
+				if (response && response?.code === 200) {
+					this.referLink = response.msg.referLink
+					this.referCode = response.msg.referCode
+				}
+
+			} finally {
+				if (window.Android && typeof window.Android.onEvent === 'function') {
+					window.Android.onEvent('hideLoading', JSON.stringify({tag: 'getReferInfo'}))
+				} else {
+					hideLoading()
+				}
 			}
-			const response = await postRequestAsync('customerServicePanel/getReferInfo', {
-				ticketSessionId: this.ticketSessionId
-			})
-			if (response && response?.code === 200) {
-				this.referLink = response.msg.referLink
-				this.referCode = response.msg.referCode
-			}
-			if (window.Android && typeof window.Android.onEvent === 'function') {
-				window.Android.onEvent('hideLoading', JSON.stringify({tag: 'getReferInfo'}))
-			} else {
-				hideLoading()
-			}
+
 		},
 		copyReferCode() {
 			if (window.Android && typeof window.Android.onEvent === 'function') {
@@ -115,7 +124,7 @@ export default {
 </script>
 
 <style scoped>
-.refer-code-label{
+.refer-code-label {
 	color: var(--primary-color);
 	font-size: 1.6em;
 	width: 100%;
@@ -123,7 +132,7 @@ export default {
 	line-height: 1;
 }
 
-.refer-code-container{
+.refer-code-container {
 	display: flex;
 	flex-direction: row;
 	color: var(--primary-color);
@@ -134,7 +143,7 @@ export default {
 	margin: 2em 0;
 }
 
-.refer-link-container{
+.refer-link-container {
 	display: flex;
 	flex-direction: row;
 	color: var(--primary-color);
@@ -145,17 +154,17 @@ export default {
 	margin-bottom: 2em;
 }
 
-.refer-code-wrapper, .refer-link-wrapper{
+.refer-code-wrapper, .refer-link-wrapper {
 	width: fit-content;
 	line-height: 1;
 	font-size: 1em;
 }
 
-.refer-code-copy-btn{
+.refer-code-copy-btn {
 	width: 1em;
 }
 
-.manual-container{
+.manual-container {
 	display: flex;
 	flex-direction: column;
 	width: 100%;
@@ -164,18 +173,18 @@ export default {
 	align-items: start;
 }
 
-.manual-title{
+.manual-title {
 	width: 100%;
 	text-align: center;
 	margin-bottom: 0.6em;
 }
 
-.manual-content{
+.manual-content {
 	text-align: start;
 	margin-bottom: 0.6em;
 }
 
-.open-reference-record-page{
+.open-reference-record-page {
 	color: var(--primary-color);
 	width: 100%;
 	text-align: end;
@@ -187,7 +196,7 @@ export default {
 	justify-content: end;
 }
 
-.open-reference-record-btn{
+.open-reference-record-btn {
 	line-height: 1;
 }
 </style>

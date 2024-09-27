@@ -1,8 +1,12 @@
 <template>
 	<div class="page-container" v-if="this.canShowContent === true">
 		<div class="tab-container">
-			<div class="tab-text" :class="{'active': this.currentSelectedTab === 'register'}" @click="this.onTabClicked('register')">注册</div>
-			<div class="tab-text" :class="{'active': this.currentSelectedTab === 'dividend'}" @click="this.onTabClicked('dividend')">分红</div>
+			<div class="tab-text" :class="{'active': this.currentSelectedTab === 'register'}"
+			     @click="this.onTabClicked('register')">注册
+			</div>
+			<div class="tab-text" :class="{'active': this.currentSelectedTab === 'dividend'}"
+			     @click="this.onTabClicked('dividend')">分红
+			</div>
 		</div>
 		<div v-if="this.currentSelectedTab === 'register'" class="dividend-list-container">
 			<a-pagination v-model:current="this.referencePage" v-model:pageSize="this.referencePageSize"
@@ -14,6 +18,9 @@
 			</div>
 		</div>
 		<div v-else-if="this.currentSelectedTab === 'dividend'" class="dividend-list-container">
+			<div class="dividend-list-toolbar">
+				<div class="dividend-list-btn" @click="getWithdrawableDividend">全部领取</div>
+			</div>
 			<a-pagination v-model:current="this.dividendPage" v-model:pageSize="this.dividendPageSize"
 			              :total="this.dividendCount" @change="onDividendPageChanged" style="padding: 0.8em 0;"
 			              :showSizeChanger="false"/>
@@ -21,22 +28,38 @@
 				<div class="dividend-email">{{ item.buyerUserEmail }}</div>
 				<div class="dividend-buy-time">分红时间：{{ this.formatTimeString(item.timestamp * 1000) }}</div>
 				<div class="dividend-time-amount">分红时长：{{ item.receiveDuration / (24 * 3600) }}天</div>
-				<div class="dividend-usdt-amount">分红USDT：{{  (item.receiveUSDT / 100).toFixed(2)}}</div>
+				<div class="dividend-usdt-amount">分红USDT：{{ (item.receiveUSDT / 100).toFixed(2) }}</div>
 				<div class="dividend-received" v-if="item.isReceived === true">已领取</div>
 			</div>
 		</div>
+		<ConfirmModal v-if="this.showConfirmDividendModal === true" @confirm="onConfirmDividend()"  @cancel="onCancelDividend()">
+			<div class="confirm-dividend-container">
+				<div class="confirm-dividend-container-row" @click="onConfirmDividendRadioClicked('DURATION')">
+					<img class="confirm-dividend-select-icon" src="../assets/radio_unselected.svg" alt="radio unselected" v-if="this.selectedDividendType !== 'DURATION'">
+					<img class="confirm-dividend-select-icon" src="../assets/radio_selected.svg" alt="radio selected" v-if="this.selectedDividendType === 'DURATION'">
+					<div>天数：{{this.formatDividendDuration(this.totalDuration)}}</div>
+				</div>
+				<div class="confirm-dividend-container-row" @click="onConfirmDividendRadioClicked('USDT')">
+					<img class="confirm-dividend-select-icon" src="../assets/radio_unselected.svg" alt="radio unselected" v-if="this.selectedDividendType === 'DURATION'">
+					<img class="confirm-dividend-select-icon" src="../assets/radio_selected.svg" alt="radio selected" v-if="this.selectedDividendType !== 'DURATION'">
+					<div>USDT：{{this.formatDividendUsdt(this.totalUsdt)}}</div>
+				</div>
+			</div>
+		</ConfirmModal>
 	</div>
 	<div class="page-container" v-else>
 		参数错误
 	</div>
 </template>
 <script>
-import {hideLoading, postRequestAsync, showLoading, verifyTicketSessionId} from "@/utils/methods";
+import {hideLoading, postRequestAsync, showLoading, showToast, verifyTicketSessionId} from "@/utils/methods";
 import {timezone} from "@/utils/constants";
+import ConfirmModal from "@/components/ConfirmModal.vue";
+
 const moment = require('moment-timezone')
 export default {
 	name: "ReferenceRecordPage",
-	components: {},
+	components: {ConfirmModal},
 	data() {
 		return {
 			canShowContent: true,
@@ -49,7 +72,12 @@ export default {
 			dividendCount: 0,
 			referenceCount: 0,
 			referencePageSize: 10,
-			dividendPageSize: 10
+			dividendPageSize: 10,
+			showConfirmDividendModal: false,
+			totalUsdt: 0,
+			totalDuration: 0,
+			selectedDividendType: 'DURATION',
+			dividendRecordCount: 0
 		}
 	},
 	async mounted() {
@@ -86,44 +114,54 @@ export default {
 
 		},
 		async getDividendRecord() {
-			if (window.Android && typeof window.Android.onEvent === 'function') {
-				window.Android.onEvent('showLoading', JSON.stringify({tag: 'getDividendRecord'}))
-			} else {
-				showLoading()
+			try {
+				if (window.Android && typeof window.Android.onEvent === 'function') {
+					window.Android.onEvent('showLoading', JSON.stringify({tag: 'getDividendRecord'}))
+				} else {
+					showLoading()
+				}
+				const response = await postRequestAsync('reference/getReferDividendRecords', {
+					ticketSessionId: this.ticketSessionId,
+					page: this.dividendPage
+				})
+				if (response && response?.code === 200) {
+					this.dividendList = response.msg.dividendRecords
+					this.dividendCount = response.msg.count
+				}
+
+			} finally {
+				if (window.Android && typeof window.Android.onEvent === 'function') {
+					window.Android.onEvent('hideLoading', JSON.stringify({tag: 'getDividendRecord'}))
+				} else {
+					hideLoading()
+				}
 			}
-			const response = await postRequestAsync('reference/getReferDividendRecords', {
-				ticketSessionId: this.ticketSessionId,
-				page: this.dividendPage
-			})
-			if (response && response?.code === 200) {
-				this.dividendList = response.msg.dividendRecords
-				this.dividendCount = response.msg.count
-			}
-			if (window.Android && typeof window.Android.onEvent === 'function') {
-				window.Android.onEvent('hideLoading', JSON.stringify({tag: 'getDividendRecord'}))
-			} else {
-				hideLoading()
-			}
+
 		},
-		async getReferenceRecord () {
-			if (window.Android && typeof window.Android.onEvent === 'function') {
-				window.Android.onEvent('showLoading', JSON.stringify({tag: 'getReferenceRecord'}))
-			} else {
-				showLoading()
+		async getReferenceRecord() {
+			try {
+				if (window.Android && typeof window.Android.onEvent === 'function') {
+					window.Android.onEvent('showLoading', JSON.stringify({tag: 'getReferenceRecord'}))
+				} else {
+					showLoading()
+				}
+				const response = await postRequestAsync('reference/getReferRegisterRecord', {
+					ticketSessionId: this.ticketSessionId,
+					page: this.referencePage
+				})
+				if (response && response?.code === 200) {
+					this.referenceList = response.msg.referenceRecords
+					this.referenceCount = response.msg.count
+				}
+			} finally {
+
+				if (window.Android && typeof window.Android.onEvent === 'function') {
+					window.Android.onEvent('hideLoading', JSON.stringify({tag: 'getReferenceRecord'}))
+				} else {
+					hideLoading()
+				}
 			}
-			const response = await postRequestAsync('reference/getReferRegisterRecord', {
-				ticketSessionId: this.ticketSessionId,
-				page: this.referencePage
-			})
-			if (response && response?.code === 200) {
-				this.referenceList = response.msg.referenceRecords
-				this.referenceCount = response.msg.count
-			}
-			if (window.Android && typeof window.Android.onEvent === 'function') {
-				window.Android.onEvent('hideLoading', JSON.stringify({tag: 'getReferenceRecord'}))
-			} else {
-				hideLoading()
-			}
+
 		},
 		formatTimeString(timestamp) {
 			return moment(parseInt(timestamp)).tz(timezone).format('YYYY-MM-DD');
@@ -136,6 +174,103 @@ export default {
 		},
 		async onReferencePageChanged() {
 			await this.getReferenceRecord()
+		},
+		async getWithdrawableDividend () {
+			try {
+				if (window.Android && typeof window.Android.onEvent === 'function') {
+					window.Android.onEvent('showLoading', JSON.stringify({tag: 'getWithdrawableDividend'}))
+				} else {
+					showLoading()
+				}
+				const response = await postRequestAsync('reference/getWithdrawableDividend', {
+					ticketSessionId: this.ticketSessionId
+				})
+				if (response && response?.code === 200) {
+					this.totalUsdt = response.msg.totalUsdt
+					this.totalDuration = response.msg.totalDuration
+					this.dividendRecordCount = response.msg.recordCount
+					this.showConfirmDividendModal = true
+				}
+			} finally {
+
+				if (window.Android && typeof window.Android.onEvent === 'function') {
+					window.Android.onEvent('hideLoading', JSON.stringify({tag: 'getWithdrawableDividend'}))
+				} else {
+					hideLoading()
+				}
+			}
+
+		},
+		onConfirmDividendRadioClicked(type) {
+			this.selectedDividendType = type
+		},
+		async onConfirmDividend() {
+			if (this.dividendRecordCount === 0) {
+				if (window.Android && typeof window.Android.onEvent === 'function') {
+					window.Android.onEvent('showToast', JSON.stringify({msg: `没有可提现项`}))
+				} else {
+					showToast(`没有可提现项`)
+				}
+				return
+			}
+			if(this.selectedDividendType === 'DURATION') {
+				await this.doWithdrawDuration()
+				return
+			}
+
+			const minimalUsdt = 1000
+			if (this.selectedDividendType === 'USDT' && this.totalUsdt < 1000) {
+				if (window.Android && typeof window.Android.onEvent === 'function') {
+					window.Android.onEvent('showToast', JSON.stringify({msg: `最小提现额度${(minimalUsdt/100).toFixed(2)}`}))
+				} else {
+					showToast(`最小提现额度${(minimalUsdt/100).toFixed(2)}`)
+				}
+				return
+			}
+
+			if (window.Android && typeof window.Android.onEvent === 'function') {
+				window.Android.onEvent('showToast', JSON.stringify({msg: `请联系客服进行提现操作`}))
+			} else {
+				showToast(`请联系客服进行提现操作`)
+			}
+		},
+		onCancelDividend() {
+			this.showConfirmDividendModal = false
+		},
+		formatDividendDuration (duration) {
+			return duration / 3600 / 24
+		},
+		formatDividendUsdt(amount) {
+			return (amount / 100).toFixed(2)
+		},
+		async doWithdrawDuration () {
+			try {
+				if (window.Android && typeof window.Android.onEvent === 'function') {
+					window.Android.onEvent('showLoading', JSON.stringify({tag: 'doWithdrawDuration'}))
+				} else {
+					showLoading()
+				}
+				const response = await postRequestAsync('reference/withdrawDividendDuration', {
+					ticketSessionId: this.ticketSessionId
+				})
+				if (response && response?.code === 200) {
+					if (window.Android && typeof window.Android.onEvent === 'function') {
+						window.Android.onEvent('showToast', JSON.stringify({msg: `操作成功！`}))
+					} else {
+						showToast(`操作成功！`)
+					}
+					this.showConfirmDividendModal = false
+					await this.getDividendRecord()
+				}
+
+			} finally {
+				if (window.Android && typeof window.Android.onEvent === 'function') {
+					window.Android.onEvent('hideLoading', JSON.stringify({tag: 'doWithdrawDuration'}))
+				} else {
+					hideLoading()
+				}
+			}
+
 		}
 	}
 }
@@ -158,15 +293,15 @@ export default {
 	border-bottom: 1px solid rgba(255, 137, 0, 1) !important;
 }
 
-.dividend-container{
+.dividend-container {
 	width: 100%;
-	padding: 0.4em;
+	padding: 0.4em 0;
 	box-sizing: border-box;
 	border-bottom: 1px solid var(--primary-color);
 	margin-bottom: 0.6em;
 }
 
-.dividend-email{
+.dividend-email {
 	color: var(--primary-color);
 	font-size: 1.6em;
 	width: 100%;
@@ -175,14 +310,14 @@ export default {
 	margin-bottom: 0.3em;
 }
 
-.dividend-list-container{
+.dividend-list-container {
 	display: flex;
 	flex-direction: column;
 	align-items: center;
 	width: 100%;
 }
 
-.dividend-buy-time{
+.dividend-buy-time {
 	color: var(--white-color);
 	text-align: start;
 	font-size: 1.4em;
@@ -190,7 +325,7 @@ export default {
 	margin-bottom: 0.3em;
 }
 
-.dividend-time-amount{
+.dividend-time-amount {
 	color: var(--white-color);
 	text-align: start;
 	font-size: 1.4em;
@@ -198,7 +333,7 @@ export default {
 	margin-bottom: 0.3em;
 }
 
-.dividend-usdt-amount{
+.dividend-usdt-amount {
 	color: var(--white-color);
 	text-align: start;
 	font-size: 1.4em;
@@ -206,11 +341,57 @@ export default {
 	margin-bottom: 0.3em;
 }
 
-.dividend-received{
+.dividend-received {
 	color: var(--primary-color);
 	text-align: end;
 	font-size: 1.4em;
 	line-height: 1;
 	margin-top: 0.3em;
 }
+
+.dividend-list-toolbar {
+	display: flex;
+	flex-direction: row;
+	align-items: center;
+	padding: 0.6em 0;
+	width: 100%;
+}
+
+.dividend-list-btn {
+	background-color: var(--primary-color);
+	color: var(--background-color);
+	padding: 0.4em;
+	font-size: 1.2em;
+	border-radius: 0.2em;
+	line-height: 1;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.dividend-list-btn:active {
+	transform: scale(0.9);
+}
+
+.confirm-dividend-container{
+	display: flex;
+	flex-direction: column;
+	width: 100%;
+	align-items: start;
+}
+
+.confirm-dividend-container-row{
+	display: flex;
+	flex-direction: row;
+	width: 100%;
+	align-items: center;
+	font-size: 1.6em;
+	margin-bottom: 1em;
+}
+
+.confirm-dividend-select-icon{
+	width: 1em;
+	margin-right: 0.2em;
+}
+
 </style>

@@ -34,34 +34,49 @@ async function getRequestAsync(url) {
 	return response.json()
 }
 
-async function postRequestAsync(url, data) {
-	var myHeaders = new Headers();
+async function postRequestAsync(url, data, retry = 0) {
+	const myHeaders = new Headers();
 	myHeaders.append("Content-Type", "application/json");
 	myHeaders.append("Accept", "*/*");
 	myHeaders.append("Connection", "keep-alive");
-	// const sessionId = localStorage.getItem('sessionId')
-	// if (sessionId) {
-	// 	myHeaders.append("sessionId", sessionId);
-	// }
-
-	// Add cache-control headers to prevent caching
 	myHeaders.append("Cache-Control", "no-cache");
 	myHeaders.append("Pragma", "no-cache");
 	myHeaders.append("Expires", "0");
 
-	var raw = JSON.stringify(data);
+	const raw = JSON.stringify(data);
+	const controller = new AbortController();
+	const signal = controller.signal;
 
-	var requestOptions = {
+	const requestOptions = {
 		method: 'POST',
 		headers: myHeaders,
 		body: raw,
 		redirect: 'follow'
 	};
 
+	// 设置15秒超时
+	const timeout = setTimeout(() => {
+		controller.abort();
+	}, 3000);
+
 	// const self = this
 
-	const response = await fetch(`${server}/${url}`, requestOptions)
-	return response.json()
+	try {
+		const response = await fetch(`${server}/${url}`, requestOptions)
+		clearTimeout(timeout); // 清除超时计时器
+		return response.json()
+	} catch (e) {
+		if (retry < 3) {
+			const newRetry = retry + 1
+			return await postRequestAsync(url, data, newRetry)
+		} else {
+			return null
+		}
+
+	} finally {
+		clearTimeout(timeout); // 清除超时计时器
+	}
+
 }
 
 function showToast(text) {
