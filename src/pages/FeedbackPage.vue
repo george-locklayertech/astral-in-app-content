@@ -4,17 +4,21 @@
 
 		<div class="feedback-des-container">
 			<div class="feedback-des-title">我的反馈</div>
-			<div class="feedback-des-content">反馈问题处理时间：10:00~23:00（中国区时间），我们将 尽快回复您，请耐心等待，稍安勿躁。</div>
+			<div class="feedback-des-content">反馈问题处理时间：10:00~23:00（中国区时间），我们将
+				尽快回复您，请耐心等待，稍安勿躁。
+			</div>
 		</div>
 		<div class="feedback-empty-container" v-if="this.topicList.length === 0">
 			<img class="feedback-empty-icon" src="../assets/empty.svg" alt="empty">
 			<div class="feedback-empty-text">空</div>
 		</div>
 		<div class="feedback-topic-list-container" v-else>
-			<div v-for="item in this.topicList" :key="item.item" class="feedback-topic-list-item-wrapper" @click="this.onTopicClicked(item.feedbackTopicId)">
+			<div v-for="item in this.topicList" :key="item.item" class="feedback-topic-list-item-wrapper"
+			     @click="this.onTopicClicked(item.feedbackTopicId)">
 				<div class="feedback-topic-list-item">
 					<div class="feedback-topic-list-item-label">{{ this.getTopicLabel(item.userDescription) }}</div>
-					<div class="feedback-topic-list-item-state">状态：<span :style="this.getStateStyle(item)">{{ item.topicState }}</span></div>
+					<div class="feedback-topic-list-item-state">状态：<span
+						:style="this.getStateStyle(item)">{{ item.topicState }}</span></div>
 					<div class="feedback-topic-list-item-created-time">创建时间：{{ item.createdTimeString }}</div>
 					<div class="feedback-topic-list-item-update-time">更新时间：{{ item.updatedTimeString }}</div>
 				</div>
@@ -42,7 +46,7 @@ export default {
 			canShowContent: true
 		}
 	},
-	async mounted () {
+	async mounted() {
 		await this.initPage()
 		await this.getAllTopics()
 	},
@@ -50,10 +54,17 @@ export default {
 		async initPage() {
 			if (window.Android && typeof window.Android.onEvent === 'function') {
 				window.Android.onEvent('showLoading', JSON.stringify({tag: 'initPage'}))
-			} else {
+			}
+			// else if (window.chrome && window.chrome.webview) {
+			// 	window.chrome.webview.postMessage(JSON.stringify({
+			// 		type: 'showLoading',
+			// 		tag: 'initPage'
+			// 	}));
+			// }
+			else {
 				showLoading()
 			}
-			try{
+			try {
 				this.ticketSessionId = this.$route.query.id;
 				if (!this.ticketSessionId) {
 					this.canShowContent = false
@@ -68,7 +79,14 @@ export default {
 			} finally {
 				if (window.Android && typeof window.Android.onEvent === 'function') {
 					window.Android.onEvent('hideLoading', JSON.stringify({tag: 'initPage'}))
-				} else {
+				}
+				// else if (window.chrome && window.chrome.webview) {
+				// 	window.chrome.webview.postMessage(JSON.stringify({
+				// 		type: 'hideLoading',
+				// 		tag: 'initPage'
+				// 	}));
+				// }
+				else {
 					hideLoading()
 				}
 			}
@@ -78,14 +96,23 @@ export default {
 			if (window.Android && typeof window.Android.onEvent === 'function') {
 				// 触发自定义事件
 				window.Android.onEvent('onTopicClicked', JSON.stringify({topicId: topicId}));
+			} else if (window.chrome && window.chrome.webview) {
+				window.chrome.webview.postMessage(JSON.stringify({
+					type: 'onTopicClicked',
+					topicId: topicId
+				}));
 			}
 		},
 		onNewFeedback() {
 			if (window.Android && typeof window.Android.onEvent === 'function') {
 				// 触发自定义事件
 				window.Android.onEvent('createFeedback', '');
+			} else if (window.chrome && window.chrome.webview) {
+				window.chrome.webview.postMessage(JSON.stringify({
+					type: 'createFeedback'
+				}));
 			} else {
-				this.$router.push({ path: '/createFeedback' })
+				this.$router.push({path: '/createFeedback'})
 			}
 
 		},
@@ -93,14 +120,21 @@ export default {
 			try {
 				if (window.Android && typeof window.Android.onEvent === 'function') {
 					window.Android.onEvent('showLoading', JSON.stringify({tag: 'getAllTopics'}))
-				} else {
+				}
+				// else if (window.chrome && window.chrome.webview) {
+				// 	window.chrome.webview.postMessage(JSON.stringify({
+				// 		type: 'showLoading',
+				// 		tag: 'getAllTopics'
+				// 	}));
+				// }
+				else {
 					showLoading()
 				}
 				const response = await postRequestAsync('customerServicePanel/getFeedbackTopicList', {
 					ticketSessionId: this.ticketSessionId
 				})
 				if (response && response?.code === 200) {
-					response.msg.sort((a, b) =>  b.updatedTimestamp - a.updatedTimestamp)
+					response.msg.sort((a, b) => b.updatedTimestamp - a.updatedTimestamp)
 					this.topicList = response.msg
 				}
 
@@ -108,7 +142,14 @@ export default {
 
 				if (window.Android && typeof window.Android.onEvent === 'function') {
 					window.Android.onEvent('hideLoading', JSON.stringify({tag: 'getAllTopics'}))
-				} else {
+				}
+				// else if (window.chrome && window.chrome.webview) {
+				// 	window.chrome.webview.postMessage(JSON.stringify({
+				// 		type: 'hideLoading',
+				// 		tag: 'getAllTopics'
+				// 	}));
+				// }
+				else {
 					hideLoading()
 				}
 			}
@@ -146,7 +187,7 @@ export default {
 
 <style scoped>
 
-.feedback-btn{
+.feedback-btn {
 	background-color: var(--primary-color);
 	width: fit-content;
 	color: white;
@@ -160,7 +201,7 @@ export default {
 	line-height: 1;
 }
 
-.feedback-des-container{
+.feedback-des-container {
 	display: flex;
 	flex-direction: column;
 	width: 100%;
@@ -168,45 +209,48 @@ export default {
 	margin-top: 16px;
 	border-bottom: 1px solid rgba(230, 213, 184, 1);
 }
-.feedback-des-title{
+
+.feedback-des-title {
 	font-size: 24px;
 	color: var(--white-color);
 	padding-bottom: 4px;
 }
-.feedback-des-content{
+
+.feedback-des-content {
 	font-size: 16px;
 	color: rgba(230, 213, 184, 0.8);
 	text-align: start;
 	padding-bottom: 8px;
 }
 
-.feedback-empty-icon{
+.feedback-empty-icon {
 	opacity: 0.8;
 	width: 70%;
 }
-.feedback-empty-container{
+
+.feedback-empty-container {
 	display: flex;
 	flex-direction: column;
 	align-items: center;
 	margin: 16px 0;
 }
 
-.feedback-empty-text{
+.feedback-empty-text {
 	font-size: 22px;
 	color: rgba(230, 213, 184, 0.8);
 }
 
-.feedback-topic-list-container{
+.feedback-topic-list-container {
 	width: 100%;
 	display: flex;
 	flex-direction: column;
 	flex: 1;
 	overflow-y: scroll;
 	margin-top: 1em;
-	
+
 }
 
-.feedback-topic-list-item{
+.feedback-topic-list-item {
 	width: 100%;
 	display: flex;
 	flex-direction: column;
@@ -215,7 +259,7 @@ export default {
 }
 
 
-.feedback-topic-list-item-wrapper{
+.feedback-topic-list-item-wrapper {
 	width: 100%;
 	display: flex;
 	flex-direction: row;
@@ -225,13 +269,14 @@ export default {
 	padding: 1em;
 	margin: 0.4em 0;
 	align-items: center;
+	cursor: pointer;
 }
 
 .feedback-topic-list-item-wrapper:active {
 	background-color: rgba(230, 213, 184, 0.4);
 }
 
-.feedback-topic-list-item-label{
+.feedback-topic-list-item-label {
 	width: 100%;
 	font-size: 1.6em;
 	text-align: start;
@@ -239,7 +284,7 @@ export default {
 	margin-bottom: 0.4em;
 }
 
-.feedback-topic-list-item-state{
+.feedback-topic-list-item-state {
 	width: 100%;
 	font-size: 1.2em;
 	text-align: start;
@@ -247,7 +292,7 @@ export default {
 	margin-bottom: 0.4em;
 }
 
-.feedback-topic-list-item-created-time{
+.feedback-topic-list-item-created-time {
 	width: 100%;
 	font-size: 1.2em;
 	text-align: start;
@@ -256,7 +301,7 @@ export default {
 	margin-bottom: 0.4em;
 }
 
-.feedback-topic-list-item-update-time{
+.feedback-topic-list-item-update-time {
 	width: 100%;
 	font-size: 1.2em;
 	text-align: start;

@@ -32,17 +32,22 @@
 				<div class="dividend-received" v-if="item.isReceived === true">已领取</div>
 			</div>
 		</div>
-		<ConfirmModal v-if="this.showConfirmDividendModal === true" @confirm="onConfirmDividend()"  @cancel="onCancelDividend()">
+		<ConfirmModal v-if="this.showConfirmDividendModal === true" @confirm="onConfirmDividend()"
+		              @cancel="onCancelDividend()">
 			<div class="confirm-dividend-container">
 				<div class="confirm-dividend-container-row" @click="onConfirmDividendRadioClicked('DURATION')">
-					<img class="confirm-dividend-select-icon" src="../assets/radio_unselected.svg" alt="radio unselected" v-if="this.selectedDividendType !== 'DURATION'">
-					<img class="confirm-dividend-select-icon" src="../assets/radio_selected.svg" alt="radio selected" v-if="this.selectedDividendType === 'DURATION'">
-					<div>天数：{{this.formatDividendDuration(this.totalDuration)}}</div>
+					<img class="confirm-dividend-select-icon" src="../assets/radio_unselected.svg"
+					     alt="radio unselected" v-if="this.selectedDividendType !== 'DURATION'">
+					<img class="confirm-dividend-select-icon" src="../assets/radio_selected.svg" alt="radio selected"
+					     v-if="this.selectedDividendType === 'DURATION'">
+					<div>天数：{{ this.formatDividendDuration(this.totalDuration) }}</div>
 				</div>
 				<div class="confirm-dividend-container-row" @click="onConfirmDividendRadioClicked('USDT')">
-					<img class="confirm-dividend-select-icon" src="../assets/radio_unselected.svg" alt="radio unselected" v-if="this.selectedDividendType === 'DURATION'">
-					<img class="confirm-dividend-select-icon" src="../assets/radio_selected.svg" alt="radio selected" v-if="this.selectedDividendType !== 'DURATION'">
-					<div>USDT：{{this.formatDividendUsdt(this.totalUsdt)}}</div>
+					<img class="confirm-dividend-select-icon" src="../assets/radio_unselected.svg"
+					     alt="radio unselected" v-if="this.selectedDividendType === 'DURATION'">
+					<img class="confirm-dividend-select-icon" src="../assets/radio_selected.svg" alt="radio selected"
+					     v-if="this.selectedDividendType !== 'DURATION'">
+					<div>USDT：{{ this.formatDividendUsdt(this.totalUsdt) }}</div>
 				</div>
 			</div>
 		</ConfirmModal>
@@ -89,7 +94,14 @@ export default {
 		async initPage() {
 			if (window.Android && typeof window.Android.onEvent === 'function') {
 				window.Android.onEvent('showLoading', JSON.stringify({tag: 'verifyTicketSessionId'}));
-			} else {
+			}
+			// else if (window.chrome && window.chrome.webview) {
+			// 	window.chrome.webview.postMessage(JSON.stringify({
+			// 		type: 'showLoading',
+			// 		tag: 'verifyTicketSessionId'
+			// 	}));
+			// }
+			else {
 				showLoading()
 			}
 			try {
@@ -107,7 +119,14 @@ export default {
 			} finally {
 				if (window.Android && typeof window.Android.onEvent === 'function') {
 					window.Android.onEvent('hideLoading', JSON.stringify({tag: 'verifyTicketSessionId'}));
-				} else {
+				}
+				// else if (window.chrome && window.chrome.webview) {
+				// 	window.chrome.webview.postMessage(JSON.stringify({
+				// 		type: 'hideLoading',
+				// 		tag: 'verifyTicketSessionId'
+				// 	}));
+				// }
+				else {
 					hideLoading()
 				}
 			}
@@ -117,7 +136,14 @@ export default {
 			try {
 				if (window.Android && typeof window.Android.onEvent === 'function') {
 					window.Android.onEvent('showLoading', JSON.stringify({tag: 'getDividendRecord'}))
-				} else {
+				}
+				// else if (window.chrome && window.chrome.webview) {
+				// 	window.chrome.webview.postMessage(JSON.stringify({
+				// 		type: 'showLoading',
+				// 		tag: 'getDividendRecord'
+				// 	}));
+				// }
+				else {
 					showLoading()
 				}
 				const response = await postRequestAsync('reference/getReferDividendRecords', {
@@ -132,7 +158,14 @@ export default {
 			} finally {
 				if (window.Android && typeof window.Android.onEvent === 'function') {
 					window.Android.onEvent('hideLoading', JSON.stringify({tag: 'getDividendRecord'}))
-				} else {
+				}
+				// else if (window.chrome && window.chrome.webview) {
+				// 	window.chrome.webview.postMessage(JSON.stringify({
+				// 		type: 'hideLoading',
+				// 		tag: 'getDividendRecord'
+				// 	}));
+				// }
+				else {
 					hideLoading()
 				}
 			}
@@ -142,7 +175,14 @@ export default {
 			try {
 				if (window.Android && typeof window.Android.onEvent === 'function') {
 					window.Android.onEvent('showLoading', JSON.stringify({tag: 'getReferenceRecord'}))
-				} else {
+				}
+				// else if (window.chrome && window.chrome.webview) {
+				// 	window.chrome.webview.postMessage(JSON.stringify({
+				// 		type: 'showLoading',
+				// 		tag: 'getReferenceRecord'
+				// 	}));
+				// }
+				else {
 					showLoading()
 				}
 				const response = await postRequestAsync('reference/getReferRegisterRecord', {
@@ -157,7 +197,14 @@ export default {
 
 				if (window.Android && typeof window.Android.onEvent === 'function') {
 					window.Android.onEvent('hideLoading', JSON.stringify({tag: 'getReferenceRecord'}))
-				} else {
+				}
+				// else if (window.chrome && window.chrome.webview) {
+				// 	window.chrome.webview.postMessage(JSON.stringify({
+				// 		type: 'hideLoading',
+				// 		tag: 'getReferenceRecord'
+				// 	}));
+				// }
+				else {
 					hideLoading()
 				}
 			}
@@ -175,11 +222,18 @@ export default {
 		async onReferencePageChanged() {
 			await this.getReferenceRecord()
 		},
-		async getWithdrawableDividend () {
+		async getWithdrawableDividend() {
 			try {
 				if (window.Android && typeof window.Android.onEvent === 'function') {
 					window.Android.onEvent('showLoading', JSON.stringify({tag: 'getWithdrawableDividend'}))
-				} else {
+				}
+				// else if (window.chrome && window.chrome.webview) {
+				// 	window.chrome.webview.postMessage(JSON.stringify({
+				// 		type: 'showLoading',
+				// 		tag: 'getWithdrawableDividend'
+				// 	}));
+				// }
+				else {
 					showLoading()
 				}
 				const response = await postRequestAsync('reference/getWithdrawableDividend', {
@@ -195,7 +249,14 @@ export default {
 
 				if (window.Android && typeof window.Android.onEvent === 'function') {
 					window.Android.onEvent('hideLoading', JSON.stringify({tag: 'getWithdrawableDividend'}))
-				} else {
+				}
+				// else if (window.chrome && window.chrome.webview) {
+				// 	window.chrome.webview.postMessage(JSON.stringify({
+				// 		type: 'hideLoading',
+				// 		tag: 'getWithdrawableDividend'
+				// 	}));
+				// }
+				else {
 					hideLoading()
 				}
 			}
@@ -208,12 +269,19 @@ export default {
 			if (this.dividendRecordCount === 0) {
 				if (window.Android && typeof window.Android.onEvent === 'function') {
 					window.Android.onEvent('showToast', JSON.stringify({msg: `没有可提现项`}))
-				} else {
+				}
+				// else if (window.chrome && window.chrome.webview) {
+				// 	window.chrome.webview.postMessage(JSON.stringify({
+				// 		type: 'showToast',
+				// 		msg: `没有可提现项`
+				// 	}));
+				// }
+				else {
 					showToast(`没有可提现项`)
 				}
 				return
 			}
-			if(this.selectedDividendType === 'DURATION') {
+			if (this.selectedDividendType === 'DURATION') {
 				await this.doWithdrawDuration()
 				return
 			}
@@ -221,33 +289,54 @@ export default {
 			const minimalUsdt = 1000
 			if (this.selectedDividendType === 'USDT' && this.totalUsdt < 1000) {
 				if (window.Android && typeof window.Android.onEvent === 'function') {
-					window.Android.onEvent('showToast', JSON.stringify({msg: `最小提现额度${(minimalUsdt/100).toFixed(2)}`}))
-				} else {
-					showToast(`最小提现额度${(minimalUsdt/100).toFixed(2)}`)
+					window.Android.onEvent('showToast', JSON.stringify({msg: `最小提现额度${(minimalUsdt / 100).toFixed(2)}`}))
+				}
+				// else if (window.chrome && window.chrome.webview) {
+				// 	window.chrome.webview.postMessage(JSON.stringify({
+				// 		type: 'showToast',
+				// 		msg: `最小提现额度${(minimalUsdt / 100).toFixed(2)}`
+				// 	}));
+				// }
+				else {
+					showToast(`最小提现额度${(minimalUsdt / 100).toFixed(2)}`)
 				}
 				return
 			}
 
 			if (window.Android && typeof window.Android.onEvent === 'function') {
 				window.Android.onEvent('showToast', JSON.stringify({msg: `请联系客服进行提现操作`}))
-			} else {
+			}
+			// else if (window.chrome && window.chrome.webview) {
+			// 	window.chrome.webview.postMessage(JSON.stringify({
+			// 		type: 'showToast',
+			// 		msg: `请联系客服进行提现操作`
+			// 	}));
+			// }
+			else {
 				showToast(`请联系客服进行提现操作`)
 			}
 		},
 		onCancelDividend() {
 			this.showConfirmDividendModal = false
 		},
-		formatDividendDuration (duration) {
+		formatDividendDuration(duration) {
 			return duration / 3600 / 24
 		},
 		formatDividendUsdt(amount) {
 			return (amount / 100).toFixed(2)
 		},
-		async doWithdrawDuration () {
+		async doWithdrawDuration() {
 			try {
 				if (window.Android && typeof window.Android.onEvent === 'function') {
 					window.Android.onEvent('showLoading', JSON.stringify({tag: 'doWithdrawDuration'}))
-				} else {
+				}
+				// else if (window.chrome && window.chrome.webview) {
+				// 	window.chrome.webview.postMessage(JSON.stringify({
+				// 		type: 'showLoading',
+				// 		tag: 'doWithdrawDuration'
+				// 	}));
+				// }
+				else {
 					showLoading()
 				}
 				const response = await postRequestAsync('reference/withdrawDividendDuration', {
@@ -256,7 +345,14 @@ export default {
 				if (response && response?.code === 200) {
 					if (window.Android && typeof window.Android.onEvent === 'function') {
 						window.Android.onEvent('showToast', JSON.stringify({msg: `操作成功！`}))
-					} else {
+					}
+					// else if (window.chrome && window.chrome.webview) {
+					// 	window.chrome.webview.postMessage(JSON.stringify({
+					// 		type: 'showToast',
+					// 		msg: '操作成功！'
+					// 	}));
+					// }
+					else {
 						showToast(`操作成功！`)
 					}
 					this.showConfirmDividendModal = false
@@ -266,7 +362,14 @@ export default {
 			} finally {
 				if (window.Android && typeof window.Android.onEvent === 'function') {
 					window.Android.onEvent('hideLoading', JSON.stringify({tag: 'doWithdrawDuration'}))
-				} else {
+				}
+				// else if (window.chrome && window.chrome.webview) {
+				// 	window.chrome.webview.postMessage(JSON.stringify({
+				// 		type: 'hideLoading',
+				// 		tag: 'doWithdrawDuration'
+				// 	}));
+				// }
+				else {
 					hideLoading()
 				}
 			}
@@ -373,14 +476,14 @@ export default {
 	transform: scale(0.9);
 }
 
-.confirm-dividend-container{
+.confirm-dividend-container {
 	display: flex;
 	flex-direction: column;
 	width: 100%;
 	align-items: start;
 }
 
-.confirm-dividend-container-row{
+.confirm-dividend-container-row {
 	display: flex;
 	flex-direction: row;
 	width: 100%;
@@ -389,7 +492,7 @@ export default {
 	margin-bottom: 1em;
 }
 
-.confirm-dividend-select-icon{
+.confirm-dividend-select-icon {
 	width: 1em;
 	margin-right: 0.2em;
 }

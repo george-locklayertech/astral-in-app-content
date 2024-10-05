@@ -44,5 +44,6 @@ export default {
 	position: fixed;
 	right: 1em;
 	top: 1em;
+	cursor: pointer;
 }
 </style>

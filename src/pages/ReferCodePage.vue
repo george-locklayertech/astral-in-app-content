@@ -49,7 +49,14 @@ export default {
 		async initPage() {
 			if (window.Android && typeof window.Android.onEvent === 'function') {
 				window.Android.onEvent('showLoading', JSON.stringify({tag: 'verifyTicketSessionId'}))
-			} else {
+			}
+			// else if (window.chrome && window.chrome.webview) {
+			// 	window.chrome.webview.postMessage(JSON.stringify({
+			// 		type: 'showLoading',
+			// 		tag: 'verifyTicketSessionId'
+			// 	}));
+			// }
+			else {
 				showLoading()
 			}
 			try {
@@ -67,7 +74,14 @@ export default {
 			} finally {
 				if (window.Android && typeof window.Android.onEvent === 'function') {
 					window.Android.onEvent('hideLoading', JSON.stringify({tag: 'verifyTicketSessionId'}))
-				} else {
+				}
+				// else if (window.chrome && window.chrome.webview) {
+				// 	window.chrome.webview.postMessage(JSON.stringify({
+				// 		type: 'hideLoading',
+				// 		tag: 'verifyTicketSessionId'
+				// 	}));
+				// }
+				else {
 					hideLoading()
 				}
 			}
@@ -77,7 +91,14 @@ export default {
 			try {
 				if (window.Android && typeof window.Android.onEvent === 'function') {
 					window.Android.onEvent('showLoading', JSON.stringify({tag: 'getReferInfo'}))
-				} else {
+				}
+				// else if (window.chrome && window.chrome.webview) {
+				// 	window.chrome.webview.postMessage(JSON.stringify({
+				// 		type: 'showLoading',
+				// 		tag: 'getReferInfo'
+				// 	}));
+				// }
+				else {
 					showLoading()
 				}
 				const response = await postRequestAsync('customerServicePanel/getReferInfo', {
@@ -91,7 +112,14 @@ export default {
 			} finally {
 				if (window.Android && typeof window.Android.onEvent === 'function') {
 					window.Android.onEvent('hideLoading', JSON.stringify({tag: 'getReferInfo'}))
-				} else {
+				}
+				// else if (window.chrome && window.chrome.webview) {
+				// 	window.chrome.webview.postMessage(JSON.stringify({
+				// 		type: 'hideLoading',
+				// 		tag: 'getReferInfo'
+				// 	}));
+				// }
+				else {
 					hideLoading()
 				}
 			}
@@ -101,21 +129,34 @@ export default {
 			if (window.Android && typeof window.Android.onEvent === 'function') {
 				// 触发自定义事件
 				window.Android.onEvent('copyReferCode', JSON.stringify({referCode: this.referCode}));
+			} else if (window.chrome && window.chrome.webview) {
+				window.chrome.webview.postMessage(JSON.stringify({
+					type: 'copyReferCode',
+					referCode: this.referCode
+				}));
 			}
 		},
 		onReferenceRecord(url) {
 			if (window.Android && typeof window.Android.onEvent === 'function') {
 				// 触发自定义事件
 				window.Android.onEvent('openReferenceRecordPage', '');
+			} else if (window.chrome && window.chrome.webview) {
+				window.chrome.webview.postMessage(JSON.stringify({
+					type: 'openReferenceRecordPage'
+				}));
 			} else {
 				showToast('跳转分享记录页面')
 			}
 		},
 		copyReferLink() {
 			if (window.Android && typeof window.Android.onEvent === 'function') {
-				window.Android.onEvent('showToast', JSON.stringify({msg: '复制分享链接'}))
-			} else {
-				showToast('复制分享链接')
+				// 触发自定义事件
+				window.Android.onEvent('copyReferLink', JSON.stringify({referLink: this.referLink}));
+			} else if (window.chrome && window.chrome.webview) {
+				window.chrome.webview.postMessage(JSON.stringify({
+					type: 'copyReferLink',
+					referLink: this.referLink
+				}));
 			}
 
 		}
@@ -141,6 +182,7 @@ export default {
 	align-items: center;
 	justify-content: center;
 	margin: 2em 0;
+	cursor: pointer;
 }
 
 .refer-link-container {
@@ -152,6 +194,7 @@ export default {
 	align-items: center;
 	justify-content: center;
 	margin-bottom: 2em;
+	cursor: pointer;
 }
 
 .refer-code-wrapper, .refer-link-wrapper {
@@ -194,6 +237,7 @@ export default {
 	flex-direction: row;
 	align-items: center;
 	justify-content: end;
+	padding-bottom: 2em;
 }
 
 .open-reference-record-btn {

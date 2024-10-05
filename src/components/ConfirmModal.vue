@@ -80,6 +80,7 @@ export default {
 	padding: 0.2em 0.4em;
 	line-height: 1;
 	font-size: 1.6em;
+	cursor: pointer;
 }
 
 .confirm-btn {
@@ -89,6 +90,7 @@ export default {
 	padding: 0.2em 0.4em;
 	line-height: 1;
 	font-size: 1.6em;
+	cursor: pointer;
 }
 
 .cancel-btn:active, .confirm-btn:active {

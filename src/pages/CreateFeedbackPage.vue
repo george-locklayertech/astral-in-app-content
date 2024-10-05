@@ -181,7 +181,14 @@ export default {
 			if (this.ticketImageList.length >= 4) {
 				if (window.Android && typeof window.Android.onEvent === 'function') {
 					window.Android.onEvent('showToast', JSON.stringify({msg: '达到工单图片上传上限'}))
-				} else {
+				}
+				// else if (window.chrome && window.chrome.webview) {
+				// 	window.chrome.webview.postMessage(JSON.stringify({
+				// 		type: 'showToast',
+				// 		msg: '达到工单图片上传上限'
+				// 	}));
+				// }
+				else {
 					showToast('达到工单图片上传上限')
 				}
 				return
@@ -199,7 +206,14 @@ export default {
 			if (verifyResult === 'FILE_NOT_SUPPORT') {
 				if (window.Android && typeof window.Android.onEvent === 'function') {
 					window.Android.onEvent('showToast', JSON.stringify({msg: '支持的文件类型：png, jpg'}))
-				} else {
+				}
+				// else if (window.chrome && window.chrome.webview) {
+				// 	window.chrome.webview.postMessage(JSON.stringify({
+				// 		type: 'showToast',
+				// 		msg: '支持的文件类型：png, jpg'
+				// 	}));
+				// }
+				else {
 					showToast('支持的文件类型：png, jpg')
 				}
 				return
@@ -207,7 +221,14 @@ export default {
 			if (verifyResult === 'FILE_TOO_LARGE') {
 				if (window.Android && typeof window.Android.onEvent === 'function') {
 					window.Android.onEvent('showToast', JSON.stringify({msg: '文件不大于5M'}))
-				} else {
+				}
+				// else if (window.chrome && window.chrome.webview) {
+				// 	window.chrome.webview.postMessage(JSON.stringify({
+				// 		type: 'showToast',
+				// 		msg: '文件不大于5M'
+				// 	}));
+				// }
+				else {
 					showToast('文件不大于5M')
 				}
 				return
@@ -228,7 +249,14 @@ export default {
 		updateUploadImageSuccess(data) {
 			if (window.Android && typeof window.Android.onEvent === 'function') {
 				window.Android.onEvent('showToast', JSON.stringify({msg: '上传成功'}))
-			} else {
+			}
+			// else if (window.chrome && window.chrome.webview) {
+			// 	window.chrome.webview.postMessage(JSON.stringify({
+			// 		type: 'showToast',
+			// 		msg: '上传成功'
+			// 	}));
+			// }
+			else {
 				showToast('上传成功')
 			}
 			this.inUploadingImage = false
@@ -242,7 +270,14 @@ export default {
 		updateUploadImageFailed() {
 			if (window.Android && typeof window.Android.onEvent === 'function') {
 				window.Android.onEvent('showToast', JSON.stringify({msg: '上传失败'}))
-			} else {
+			}
+			// else if (window.chrome && window.chrome.webview) {
+			// 	window.chrome.webview.postMessage(JSON.stringify({
+			// 		type: 'showToast',
+			// 		msg: '上传失败'
+			// 	}));
+			// }
+			else {
 				showToast('上传失败')
 			}
 			this.inUploadingImage = false
@@ -251,7 +286,14 @@ export default {
 			if (!this.ticketSessionId) {
 				if (window.Android && typeof window.Android.onEvent === 'function') {
 					window.Android.onEvent('showToast', JSON.stringify({msg: '参数错误'}))
-				} else {
+				}
+				// else if (window.chrome && window.chrome.webview) {
+				// 	window.chrome.webview.postMessage(JSON.stringify({
+				// 		type: 'showToast',
+				// 		msg: '参数错误'
+				// 	}));
+				// }
+				else {
 					showToast('参数错误')
 				}
 				return
@@ -259,7 +301,14 @@ export default {
 			if (!this.ticketContent) {
 				if (window.Android && typeof window.Android.onEvent === 'function') {
 					window.Android.onEvent('showToast', JSON.stringify({msg: '反馈信息不能为空'}))
-				} else {
+				}
+				// else if (window.chrome && window.chrome.webview) {
+				// 	window.chrome.webview.postMessage(JSON.stringify({
+				// 		type: 'showToast',
+				// 		msg: '反馈信息不能为空'
+				// 	}));
+				// }
+				else {
 					showToast('反馈信息不能为空')
 				}
 				return
@@ -275,7 +324,14 @@ export default {
 			try {
 				if (window.Android && typeof window.Android.onEvent === 'function') {
 					window.Android.onEvent('showLoading', JSON.stringify({tag: 'onSubmitFeedback'}))
-				} else {
+				}
+				// else if (window.chrome && window.chrome.webview) {
+				// 	window.chrome.webview.postMessage(JSON.stringify({
+				// 		type: 'showLoading',
+				// 		tag: 'onSubmitFeedback'
+				// 	}));
+				// }
+				else {
 					showLoading()
 				}
 				const response = await postRequestAsync('customerServicePanel/createFeedbackTopic', {
@@ -299,19 +355,31 @@ export default {
 					return
 				}
 
+
 				if (window.Android && typeof window.Android.onEvent === 'function') {
-					window.Android.onEvent('feedbackSubmitFail', '')
-				} else {
-					if (window.Android && typeof window.Android.onEvent === 'function') {
-						window.Android.onEvent('showToast', JSON.stringify({msg: '提交失败'}))
-					} else {
-						showToast('提交失败')
-					}
+					window.Android.onEvent('showToast', JSON.stringify({msg: '提交失败'}))
 				}
+				// else if (window.chrome && window.chrome.webview) {
+				// 	window.chrome.webview.postMessage(JSON.stringify({
+				// 		type: 'showToast',
+				// 		msg: '提交失败'
+				// 	}));
+				// }
+				else {
+					showToast('提交失败')
+				}
+
 			} finally {
 				if (window.Android && typeof window.Android.onEvent === 'function') {
 					window.Android.onEvent('hideLoading', JSON.stringify({tag: 'onSubmitFeedback'}))
-				} else {
+				}
+				// else if (window.chrome && window.chrome.webview) {
+				// 	window.chrome.webview.postMessage(JSON.stringify({
+				// 		type: 'hideLoading',
+				// 		tag: 'onSubmitFeedback'
+				// 	}));
+				// }
+				else {
 					hideLoading()
 				}
 			}
@@ -342,7 +410,14 @@ export default {
 			try {
 				if (window.Android && typeof window.Android.onEvent === 'function') {
 					window.Android.onEvent('showLoading', JSON.stringify({tag: 'confirmDeleteImage'}))
-				} else {
+				}
+				// else if (window.chrome && window.chrome.webview) {
+				// 	window.chrome.webview.postMessage(JSON.stringify({
+				// 		type: 'showLoading',
+				// 		tag: 'confirmDeleteImage'
+				// 	}));
+				// }
+				else {
 					showLoading()
 				}
 				const response = await postRequestAsync('customerServicePanel/deleteFeedbackImage', {
@@ -354,32 +429,49 @@ export default {
 
 					this.ticketImageList = response.msg
 
+
 					if (window.Android && typeof window.Android.onEvent === 'function') {
-						window.Android.onEvent('imageDeleteSuccess', '')
-					} else {
-						if (window.Android && typeof window.Android.onEvent === 'function') {
-							window.Android.onEvent('showToast', JSON.stringify({msg: '删除成功'}))
-						} else {
-							showToast('删除成功')
-						}
+						window.Android.onEvent('showToast', JSON.stringify({msg: '删除成功'}))
 					}
+					// else if (window.chrome && window.chrome.webview) {
+					// 	window.chrome.webview.postMessage(JSON.stringify({
+					// 		type: 'showToast',
+					// 		msg: '删除成功'
+					// 	}));
+					// }
+					else {
+						showToast('删除成功')
+					}
+
 					this.showConfirmModal = false
 
 				} else {
+
 					if (window.Android && typeof window.Android.onEvent === 'function') {
-						window.Android.onEvent('imageDeleteFail', '')
-					} else {
-						if (window.Android && typeof window.Android.onEvent === 'function') {
-							window.Android.onEvent('showToast', JSON.stringify({msg: '删除失败'}))
-						} else {
-							showToast('删除失败')
-						}
+						window.Android.onEvent('showToast', JSON.stringify({msg: '删除失败'}))
 					}
+					// else if (window.chrome && window.chrome.webview) {
+					// 	window.chrome.webview.postMessage(JSON.stringify({
+					// 		type: 'showToast',
+					// 		msg: '删除失败'
+					// 	}));
+					// }
+					else {
+						showToast('删除失败')
+					}
+
 				}
 			} finally {
 				if (window.Android && typeof window.Android.onEvent === 'function') {
 					window.Android.onEvent('hideLoading', JSON.stringify({tag: 'confirmDeleteImage'}))
-				} else {
+				}
+				// else if (window.chrome && window.chrome.webview) {
+				// 	window.chrome.webview.postMessage(JSON.stringify({
+				// 		type: 'hideLoading',
+				// 		tag: 'confirmDeleteImage'
+				// 	}));
+				// }
+				else {
 					hideLoading()
 				}
 			}
@@ -425,6 +517,7 @@ hr {
 	flex-direction: row;
 	justify-content: space-between;
 	align-items: center;
+	cursor: pointer;
 }
 
 .topic-list-container {
@@ -512,6 +605,7 @@ textarea:-moz-placeholder { /* Firefox 18- */
 	padding: 4px 8px;
 	border: 1px solid rgba(230, 213, 184, 1);
 	border-radius: 4px;
+	cursor: pointer;
 }
 
 .feedback-submit-btn {
@@ -522,6 +616,7 @@ textarea:-moz-placeholder { /* Firefox 18- */
 	border: 1px solid rgba(230, 213, 184, 1);
 	border-radius: 4px;
 	background-color: rgba(230, 213, 184, 1);
+	cursor: pointer;
 }
 
 
@@ -541,6 +636,7 @@ textarea:-moz-placeholder { /* Firefox 18- */
 
 .upload-btn-container-image {
 	width: 32px;
+	cursor: pointer;
 }
 
 
@@ -596,6 +692,7 @@ textarea:-moz-placeholder { /* Firefox 18- */
 	right: 0.2em;
 	width: 2em;
 	opacity: 0.8;
+	cursor: pointer;
 }
 
 </style>

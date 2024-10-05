@@ -77,7 +77,14 @@ export default {
 			try {
 				if (window.Android && typeof window.Android.onEvent === 'function') {
 					window.Android.onEvent('showLoading', JSON.stringify({tag: 'initPage'}))
-				} else {
+				}
+				// else if (window.chrome && window.chrome.webview) {
+				// 	window.chrome.webview.postMessage(JSON.stringify({
+				// 		type: 'showLoading',
+				// 		tag: 'initPage'
+				// 	}));
+				// }
+				else {
 					showLoading()
 				}
 				this.ticketSessionId = this.$route.query.id;
@@ -97,7 +104,14 @@ export default {
 			} finally {
 				if (window.Android && typeof window.Android.onEvent === 'function') {
 					window.Android.onEvent('hideLoading', JSON.stringify({tag: 'initPage'}))
-				} else {
+				}
+				// else if (window.chrome && window.chrome.webview) {
+				// 	window.chrome.webview.postMessage(JSON.stringify({
+				// 		type: 'hideLoading',
+				// 		tag: 'initPage'
+				// 	}));
+				// }
+				else {
 					hideLoading()
 				}
 			}
@@ -107,7 +121,14 @@ export default {
 			try {
 				if (window.Android && typeof window.Android.onEvent === 'function') {
 					window.Android.onEvent('showLoading', JSON.stringify({tag: 'getFeedbackDetail'}))
-				} else {
+				}
+				// else if (window.chrome && window.chrome.webview) {
+				// 	window.chrome.webview.postMessage(JSON.stringify({
+				// 		type: 'showLoading',
+				// 		tag: 'getFeedbackDetail'
+				// 	}));
+				// }
+				else {
 					showLoading()
 				}
 				const response = await postRequestAsync('customerServicePanel/getFeedbackTopicDetail', {
@@ -122,7 +143,14 @@ export default {
 			} finally {
 				if (window.Android && typeof window.Android.onEvent === 'function') {
 					window.Android.onEvent('hideLoading', JSON.stringify({tag: 'getFeedbackDetail'}))
-				} else {
+				}
+				// else if (window.chrome && window.chrome.webview) {
+				// 	window.chrome.webview.postMessage(JSON.stringify({
+				// 		type: 'hideLoading',
+				// 		tag: 'getFeedbackDetail'
+				// 	}));
+				// }
+				else {
 					hideLoading()
 				}
 			}

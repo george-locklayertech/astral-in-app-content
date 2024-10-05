@@ -35,6 +35,12 @@
 							</div>
 							脸书 (Facebook)
 						</div>
+						<div class="web-list-container-item" @click="onRedirect('https://telegram.org/')">
+							<div class="site-icon">
+								<img class="web-logo" src="../assets/logo/telegram.svg" alt="telegram">
+							</div>
+							电报 (Telegram)
+						</div>
 						<div class="web-list-container-item" @click="onRedirect('https://www.instagram.com/')">
 							<div class="site-icon">
 								<img class="web-logo" src="../assets/logo/instagram.svg" alt="instagram">
@@ -89,7 +95,8 @@
 				<div class="web-list-container">
 					<div class="web-list-wrapper">
 						<div class="web-list-container-item" @click="onRedirect('https://www.amazon.com/')">
-							<div class="site-icon"><img class="web-logo" src="../assets/logo/amazon.svg" alt="amazon"></div>
+							<div class="site-icon"><img class="web-logo" src="../assets/logo/amazon.svg" alt="amazon">
+							</div>
 							亚马逊 (Amazon)
 						</div>
 						<div class="web-list-container-item" @click="onRedirect('https://www.ebay.com/')">
@@ -113,15 +120,18 @@
 				<div class="web-list-container">
 					<div class="web-list-wrapper">
 						<div class="web-list-container-item" @click="onRedirect('https://openai.com/')">
-							<div class="site-icon"><img class="web-logo" src="../assets/logo/openai.svg" alt="openai"></div>
+							<div class="site-icon"><img class="web-logo" src="../assets/logo/openai.svg" alt="openai">
+							</div>
 							OpenAI
 						</div>
 						<div class="web-list-container-item" @click="onRedirect('https://claude.ai/')">
-							<div class="site-icon"><img class="web-logo" src="../assets/logo/claude.svg" alt="claude"></div>
+							<div class="site-icon"><img class="web-logo" src="../assets/logo/claude.svg" alt="claude">
+							</div>
 							Claude
 						</div>
 						<div class="web-list-container-item" @click="onRedirect('https://www.notion.so/')">
-							<div class="site-icon"><img class="web-logo" src="../assets/logo/notion.svg" alt="notion"></div>
+							<div class="site-icon"><img class="web-logo" src="../assets/logo/notion.svg" alt="notion">
+							</div>
 							Notion AI
 						</div>
 						<div class="web-list-container-item" @click="onRedirect('https://poe.com/')">
@@ -146,6 +156,11 @@ export default {
 			if (window.Android && typeof window.Android.onEvent === 'function') {
 				// 触发自定义事件
 				window.Android.onEvent('openBrowser', JSON.stringify({url: url}));
+			} else if (window.chrome && window.chrome.webview) {
+				window.chrome.webview.postMessage(JSON.stringify({
+					type: 'openWebsite',
+					url: url
+				}));
 			} else {
 				window.open(url, '_blank');
 			}
@@ -228,6 +243,7 @@ a:hover {
 	align-items: center;
 	justify-content: center;
 	padding: 8px 0;
+	cursor: pointer;
 }
 
 .web-list-wrapper {
