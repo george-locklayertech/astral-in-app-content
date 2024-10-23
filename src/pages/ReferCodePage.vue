@@ -134,6 +134,7 @@ export default {
 					type: 'copyReferCode',
 					referCode: this.referCode
 				}));
+				showToast('复制成功')
 			}
 		},
 		onReferenceRecord(url) {
@@ -157,6 +158,7 @@ export default {
 					type: 'copyReferLink',
 					referLink: this.referLink
 				}));
+				showToast('复制成功')
 			}
 
 		}
@@ -242,5 +244,6 @@ export default {
 
 .open-reference-record-btn {
 	line-height: 1;
+	cursor: pointer;
 }
 </style>

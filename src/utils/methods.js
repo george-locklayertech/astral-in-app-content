@@ -1,11 +1,50 @@
 import axios from "axios";
 
-const server = 'https://server.goalphacloud.com'
+let server = null
 let isLoading = false
 let loadingEle = null
 let toastBody = null
+const urlList = [
+	'https://rev1.goalphacloud.com',
+	'https://rev1.aizhiyuan.cc',
+	'https://rev1.khljbzxpeytzgsqgtfki.cc',
+	'https://rev1.nebulabinaryproxy.win'
+]
 
-async function getRequestAsync(url) {
+async function getServerUrl (index = 0) {
+
+	if (server) {
+		return
+	}
+	if (window.Android && typeof window.Android.onEvent === 'function') {
+		window.Android.onEvent('showLoading', JSON.stringify({tag: 'getServerUrl'}))
+	} else {
+		showLoading()
+	}
+	try {
+		const url = urlList[index]
+		const result = await getRequestAsync('web/test', url)
+		if (result?.ok === true) {
+			const text = await result.text()
+
+			server = url
+
+		} else if (index < urlList.length) {
+			const newIndex = index + 1
+			await getServerUrl(newIndex)
+		}
+	} finally {
+		if (window.Android && typeof window.Android.onEvent === 'function') {
+			window.Android.onEvent('hideLoading', JSON.stringify({tag: 'getServerUrl'}))
+		}
+		else {
+			hideLoading()
+		}
+	}
+
+}
+
+async function getRequestAsync(url, baseUrl = null) {
 	const myHeaders = new Headers();
 	// myHeaders.append("User-Agent", "Apifox/1.0.0 (https://www.apifox.cn)");
 	myHeaders.append("Content-Type", "application/json");
@@ -29,9 +68,14 @@ async function getRequestAsync(url) {
 	};
 
 	// const self = this
-
-	const response = await fetch(`${server}/${url}`, requestOptions)
-	return response.json()
+	let response
+	if (baseUrl) {
+		response = await fetch(`${baseUrl}/${url}`, requestOptions)
+		return response
+	} else {
+		response = await fetch(`${server}/${url}`, requestOptions)
+		return response.json()
+	}
 }
 
 async function postRequestAsync(url, data, retry = 0) {
@@ -198,5 +242,6 @@ export {
 	verifyTicketSessionId,
 	checkFile,
 	showLoading,
-	hideLoading
+	hideLoading,
+	getServerUrl
 }

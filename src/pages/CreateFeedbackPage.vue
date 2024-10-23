@@ -182,11 +182,11 @@ export default {
 				if (window.Android && typeof window.Android.onEvent === 'function') {
 					window.Android.onEvent('showToast', JSON.stringify({msg: '达到工单图片上传上限'}))
 				}
-				// else if (window.chrome && window.chrome.webview) {
-				// 	window.chrome.webview.postMessage(JSON.stringify({
-				// 		type: 'showToast',
-				// 		msg: '达到工单图片上传上限'
-				// 	}));
+					// else if (window.chrome && window.chrome.webview) {
+					// 	window.chrome.webview.postMessage(JSON.stringify({
+					// 		type: 'showToast',
+					// 		msg: '达到工单图片上传上限'
+					// 	}));
 				// }
 				else {
 					showToast('达到工单图片上传上限')
@@ -207,11 +207,11 @@ export default {
 				if (window.Android && typeof window.Android.onEvent === 'function') {
 					window.Android.onEvent('showToast', JSON.stringify({msg: '支持的文件类型：png, jpg'}))
 				}
-				// else if (window.chrome && window.chrome.webview) {
-				// 	window.chrome.webview.postMessage(JSON.stringify({
-				// 		type: 'showToast',
-				// 		msg: '支持的文件类型：png, jpg'
-				// 	}));
+					// else if (window.chrome && window.chrome.webview) {
+					// 	window.chrome.webview.postMessage(JSON.stringify({
+					// 		type: 'showToast',
+					// 		msg: '支持的文件类型：png, jpg'
+					// 	}));
 				// }
 				else {
 					showToast('支持的文件类型：png, jpg')
@@ -222,11 +222,11 @@ export default {
 				if (window.Android && typeof window.Android.onEvent === 'function') {
 					window.Android.onEvent('showToast', JSON.stringify({msg: '文件不大于5M'}))
 				}
-				// else if (window.chrome && window.chrome.webview) {
-				// 	window.chrome.webview.postMessage(JSON.stringify({
-				// 		type: 'showToast',
-				// 		msg: '文件不大于5M'
-				// 	}));
+					// else if (window.chrome && window.chrome.webview) {
+					// 	window.chrome.webview.postMessage(JSON.stringify({
+					// 		type: 'showToast',
+					// 		msg: '文件不大于5M'
+					// 	}));
 				// }
 				else {
 					showToast('文件不大于5M')
@@ -250,11 +250,11 @@ export default {
 			if (window.Android && typeof window.Android.onEvent === 'function') {
 				window.Android.onEvent('showToast', JSON.stringify({msg: '上传成功'}))
 			}
-			// else if (window.chrome && window.chrome.webview) {
-			// 	window.chrome.webview.postMessage(JSON.stringify({
-			// 		type: 'showToast',
-			// 		msg: '上传成功'
-			// 	}));
+				// else if (window.chrome && window.chrome.webview) {
+				// 	window.chrome.webview.postMessage(JSON.stringify({
+				// 		type: 'showToast',
+				// 		msg: '上传成功'
+				// 	}));
 			// }
 			else {
 				showToast('上传成功')
@@ -271,11 +271,11 @@ export default {
 			if (window.Android && typeof window.Android.onEvent === 'function') {
 				window.Android.onEvent('showToast', JSON.stringify({msg: '上传失败'}))
 			}
-			// else if (window.chrome && window.chrome.webview) {
-			// 	window.chrome.webview.postMessage(JSON.stringify({
-			// 		type: 'showToast',
-			// 		msg: '上传失败'
-			// 	}));
+				// else if (window.chrome && window.chrome.webview) {
+				// 	window.chrome.webview.postMessage(JSON.stringify({
+				// 		type: 'showToast',
+				// 		msg: '上传失败'
+				// 	}));
 			// }
 			else {
 				showToast('上传失败')
@@ -287,11 +287,11 @@ export default {
 				if (window.Android && typeof window.Android.onEvent === 'function') {
 					window.Android.onEvent('showToast', JSON.stringify({msg: '参数错误'}))
 				}
-				// else if (window.chrome && window.chrome.webview) {
-				// 	window.chrome.webview.postMessage(JSON.stringify({
-				// 		type: 'showToast',
-				// 		msg: '参数错误'
-				// 	}));
+					// else if (window.chrome && window.chrome.webview) {
+					// 	window.chrome.webview.postMessage(JSON.stringify({
+					// 		type: 'showToast',
+					// 		msg: '参数错误'
+					// 	}));
 				// }
 				else {
 					showToast('参数错误')
@@ -302,11 +302,11 @@ export default {
 				if (window.Android && typeof window.Android.onEvent === 'function') {
 					window.Android.onEvent('showToast', JSON.stringify({msg: '反馈信息不能为空'}))
 				}
-				// else if (window.chrome && window.chrome.webview) {
-				// 	window.chrome.webview.postMessage(JSON.stringify({
-				// 		type: 'showToast',
-				// 		msg: '反馈信息不能为空'
-				// 	}));
+					// else if (window.chrome && window.chrome.webview) {
+					// 	window.chrome.webview.postMessage(JSON.stringify({
+					// 		type: 'showToast',
+					// 		msg: '反馈信息不能为空'
+					// 	}));
 				// }
 				else {
 					showToast('反馈信息不能为空')
@@ -325,11 +325,11 @@ export default {
 				if (window.Android && typeof window.Android.onEvent === 'function') {
 					window.Android.onEvent('showLoading', JSON.stringify({tag: 'onSubmitFeedback'}))
 				}
-				// else if (window.chrome && window.chrome.webview) {
-				// 	window.chrome.webview.postMessage(JSON.stringify({
-				// 		type: 'showLoading',
-				// 		tag: 'onSubmitFeedback'
-				// 	}));
+					// else if (window.chrome && window.chrome.webview) {
+					// 	window.chrome.webview.postMessage(JSON.stringify({
+					// 		type: 'showLoading',
+					// 		tag: 'onSubmitFeedback'
+					// 	}));
 				// }
 				else {
 					showLoading()
@@ -344,12 +344,12 @@ export default {
 
 					if (window.Android && typeof window.Android.onEvent === 'function') {
 						window.Android.onEvent('feedbackSubmitSuccess', '')
+					} else if (window.chrome && window.chrome.webview) {
+						window.chrome.webview.postMessage(JSON.stringify({
+							type: 'feedbackSubmitSuccess'
+						}));
 					} else {
-						if (window.Android && typeof window.Android.onEvent === 'function') {
-							window.Android.onEvent('showToast', JSON.stringify({msg: '提交成功'}))
-						} else {
-							showToast('提交成功')
-						}
+						showToast('提交成功')
 					}
 
 					return
@@ -359,11 +359,11 @@ export default {
 				if (window.Android && typeof window.Android.onEvent === 'function') {
 					window.Android.onEvent('showToast', JSON.stringify({msg: '提交失败'}))
 				}
-				// else if (window.chrome && window.chrome.webview) {
-				// 	window.chrome.webview.postMessage(JSON.stringify({
-				// 		type: 'showToast',
-				// 		msg: '提交失败'
-				// 	}));
+					// else if (window.chrome && window.chrome.webview) {
+					// 	window.chrome.webview.postMessage(JSON.stringify({
+					// 		type: 'showToast',
+					// 		msg: '提交失败'
+					// 	}));
 				// }
 				else {
 					showToast('提交失败')
@@ -373,11 +373,11 @@ export default {
 				if (window.Android && typeof window.Android.onEvent === 'function') {
 					window.Android.onEvent('hideLoading', JSON.stringify({tag: 'onSubmitFeedback'}))
 				}
-				// else if (window.chrome && window.chrome.webview) {
-				// 	window.chrome.webview.postMessage(JSON.stringify({
-				// 		type: 'hideLoading',
-				// 		tag: 'onSubmitFeedback'
-				// 	}));
+					// else if (window.chrome && window.chrome.webview) {
+					// 	window.chrome.webview.postMessage(JSON.stringify({
+					// 		type: 'hideLoading',
+					// 		tag: 'onSubmitFeedback'
+					// 	}));
 				// }
 				else {
 					hideLoading()
@@ -411,11 +411,11 @@ export default {
 				if (window.Android && typeof window.Android.onEvent === 'function') {
 					window.Android.onEvent('showLoading', JSON.stringify({tag: 'confirmDeleteImage'}))
 				}
-				// else if (window.chrome && window.chrome.webview) {
-				// 	window.chrome.webview.postMessage(JSON.stringify({
-				// 		type: 'showLoading',
-				// 		tag: 'confirmDeleteImage'
-				// 	}));
+					// else if (window.chrome && window.chrome.webview) {
+					// 	window.chrome.webview.postMessage(JSON.stringify({
+					// 		type: 'showLoading',
+					// 		tag: 'confirmDeleteImage'
+					// 	}));
 				// }
 				else {
 					showLoading()
@@ -433,11 +433,11 @@ export default {
 					if (window.Android && typeof window.Android.onEvent === 'function') {
 						window.Android.onEvent('showToast', JSON.stringify({msg: '删除成功'}))
 					}
-					// else if (window.chrome && window.chrome.webview) {
-					// 	window.chrome.webview.postMessage(JSON.stringify({
-					// 		type: 'showToast',
-					// 		msg: '删除成功'
-					// 	}));
+						// else if (window.chrome && window.chrome.webview) {
+						// 	window.chrome.webview.postMessage(JSON.stringify({
+						// 		type: 'showToast',
+						// 		msg: '删除成功'
+						// 	}));
 					// }
 					else {
 						showToast('删除成功')
@@ -450,11 +450,11 @@ export default {
 					if (window.Android && typeof window.Android.onEvent === 'function') {
 						window.Android.onEvent('showToast', JSON.stringify({msg: '删除失败'}))
 					}
-					// else if (window.chrome && window.chrome.webview) {
-					// 	window.chrome.webview.postMessage(JSON.stringify({
-					// 		type: 'showToast',
-					// 		msg: '删除失败'
-					// 	}));
+						// else if (window.chrome && window.chrome.webview) {
+						// 	window.chrome.webview.postMessage(JSON.stringify({
+						// 		type: 'showToast',
+						// 		msg: '删除失败'
+						// 	}));
 					// }
 					else {
 						showToast('删除失败')
@@ -465,11 +465,11 @@ export default {
 				if (window.Android && typeof window.Android.onEvent === 'function') {
 					window.Android.onEvent('hideLoading', JSON.stringify({tag: 'confirmDeleteImage'}))
 				}
-				// else if (window.chrome && window.chrome.webview) {
-				// 	window.chrome.webview.postMessage(JSON.stringify({
-				// 		type: 'hideLoading',
-				// 		tag: 'confirmDeleteImage'
-				// 	}));
+					// else if (window.chrome && window.chrome.webview) {
+					// 	window.chrome.webview.postMessage(JSON.stringify({
+					// 		type: 'hideLoading',
+					// 		tag: 'confirmDeleteImage'
+					// 	}));
 				// }
 				else {
 					hideLoading()

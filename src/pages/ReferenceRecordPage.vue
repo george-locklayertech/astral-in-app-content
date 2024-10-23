@@ -11,7 +11,7 @@
 		<div v-if="this.currentSelectedTab === 'register'" class="dividend-list-container">
 			<a-pagination v-model:current="this.referencePage" v-model:pageSize="this.referencePageSize"
 			              :total="this.referenceCount" @change="onReferencePageChanged" style="padding: 0.8em 0;"
-			              :showSizeChanger="false"/>
+			              :showSizeChanger="false" show-less-items/>
 			<div v-for="item in this.referenceList" :key="item.item" class="dividend-container">
 				<div class="dividend-email">{{ item.referToEmail }}</div>
 				<div class="dividend-buy-time">注册时间：{{ this.formatTimeString(item.createTimestamp * 1000) }}</div>
@@ -23,7 +23,7 @@
 			</div>
 			<a-pagination v-model:current="this.dividendPage" v-model:pageSize="this.dividendPageSize"
 			              :total="this.dividendCount" @change="onDividendPageChanged" style="padding: 0.8em 0;"
-			              :showSizeChanger="false"/>
+			              :showSizeChanger="false" show-less-items/>
 			<div v-for="item in this.dividendList" :key="item.item" class="dividend-container">
 				<div class="dividend-email">{{ item.buyerUserEmail }}</div>
 				<div class="dividend-buy-time">分红时间：{{ this.formatTimeString(item.timestamp * 1000) }}</div>
@@ -389,6 +389,7 @@ export default {
 	font-size: 1.6em;
 	padding: 0 0.2em;
 	border-bottom: 1px solid rgba(255, 137, 0, 0.4);
+	cursor: pointer;
 }
 
 .tab-text.active {
@@ -458,6 +459,7 @@ export default {
 	align-items: center;
 	padding: 0.6em 0;
 	width: 100%;
+	cursor: pointer;
 }
 
 .dividend-list-btn {

@@ -5,10 +5,8 @@
 <script>
 
 export default {
-  name: 'App',
-  components: {
-
-  }
+	name: 'App',
+	components: {},
 }
 </script>
 
@@ -19,6 +17,7 @@ export default {
 	--white-color: rgb(230, 213, 184);
 	--red-color: #e45826;
 }
+
 #app {
 	font-family: Avenir, Helvetica, Arial, sans-serif;
 	-webkit-font-smoothing: antialiased;
@@ -28,6 +27,7 @@ export default {
 	height: 100%;
 	overflow-y: auto;
 }
+
 body {
 	margin: 0;
 	position: fixed;
