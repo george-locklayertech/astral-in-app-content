@@ -135,7 +135,13 @@ export default {
 					referCode: this.referCode
 				}));
 				showToast('复制成功')
-			}
+			} else if (window.webkit && window.webkit.messageHandlers) {
+        const message = {
+          type: "copyReferCode",
+          referCode: this.referCode
+        };
+        window.webkit.messageHandlers.appInterface.postMessage(message);
+      }
 		},
 		onReferenceRecord(url) {
 			if (window.Android && typeof window.Android.onEvent === 'function') {
@@ -145,7 +151,12 @@ export default {
 				window.chrome.webview.postMessage(JSON.stringify({
 					type: 'openReferenceRecordPage'
 				}));
-			} else {
+			} else if (window.webkit && window.webkit.messageHandlers) {
+        const message = {
+          type: 'openReferenceRecordPage'
+        };
+        window.webkit.messageHandlers.appInterface.postMessage(message);
+      } else {
 				showToast('跳转分享记录页面')
 			}
 		},
@@ -159,7 +170,13 @@ export default {
 					referLink: this.referLink
 				}));
 				showToast('复制成功')
-			}
+			} else if (window.webkit && window.webkit.messageHandlers) {
+        const message = {
+          type: "copyReferLink",
+          referLink: this.referLink
+        };
+        window.webkit.messageHandlers.appInterface.postMessage(message);
+      }
 
 		}
 	}
