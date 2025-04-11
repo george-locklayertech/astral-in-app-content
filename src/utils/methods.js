@@ -15,13 +15,7 @@ const urlList = [
 	'https://rev1.goalphacloud.com',
 ]
 
-function getDefaultLang () {
-	const urlParams = new URLSearchParams(window.location.search)
-	const langParam = urlParams.get('lang')
-	return langParam === 'en' ? 'en' : 'zh'
-}
-
-async function getServerUrl (index = 0) {
+async function getServerUrl(index = 0) {
 
 	if (server) {
 		return
@@ -46,8 +40,7 @@ async function getServerUrl (index = 0) {
 	} finally {
 		if (window.Android && typeof window.Android.onEvent === 'function') {
 			window.Android.onEvent('hideLoading', JSON.stringify({tag: 'getServerUrl'}))
-		}
-		else {
+		} else {
 			hideLoading()
 		}
 	}
@@ -253,6 +246,5 @@ export {
 	checkFile,
 	showLoading,
 	hideLoading,
-	getServerUrl,
-	getDefaultLang
+	getServerUrl
 }
