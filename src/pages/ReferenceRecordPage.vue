@@ -2,10 +2,10 @@
 	<div class="page-container" v-if="this.canShowContent === true">
 		<div class="tab-container">
 			<div class="tab-text" :class="{'active': this.currentSelectedTab === 'register'}"
-			     @click="this.onTabClicked('register')">注册
+			     @click="this.onTabClicked('register')">{{$t('注册')}}
 			</div>
 			<div class="tab-text" :class="{'active': this.currentSelectedTab === 'dividend'}"
-			     @click="this.onTabClicked('dividend')">分红
+			     @click="this.onTabClicked('dividend')">{{$t('分红')}}
 			</div>
 		</div>
 		<div v-if="this.currentSelectedTab === 'register'" class="dividend-list-container">
@@ -14,22 +14,22 @@
 			              :showSizeChanger="false" show-less-items/>
 			<div v-for="item in this.referenceList" :key="item.item" class="dividend-container">
 				<div class="dividend-email">{{ item.referToEmail }}</div>
-				<div class="dividend-buy-time">注册时间：{{ this.formatTimeString(item.createTimestamp * 1000) }}</div>
+				<div class="dividend-buy-time">{{$t('注册时间：')}}{{ this.formatTimeString(item.createTimestamp * 1000) }}</div>
 			</div>
 		</div>
 		<div v-else-if="this.currentSelectedTab === 'dividend'" class="dividend-list-container">
 			<div class="dividend-list-toolbar">
-				<div class="dividend-list-btn" @click="getWithdrawableDividend">全部领取</div>
+				<div class="dividend-list-btn" @click="getWithdrawableDividend">{{$t('全部领取')}}</div>
 			</div>
 			<a-pagination v-model:current="this.dividendPage" v-model:pageSize="this.dividendPageSize"
 			              :total="this.dividendCount" @change="onDividendPageChanged" style="padding: 0.8em 0;"
 			              :showSizeChanger="false" show-less-items/>
 			<div v-for="item in this.dividendList" :key="item.item" class="dividend-container">
 				<div class="dividend-email">{{ item.buyerUserEmail }}</div>
-				<div class="dividend-buy-time">分红时间：{{ this.formatTimeString(item.timestamp * 1000) }}</div>
-				<div class="dividend-time-amount">分红时长：{{ item.receiveDuration / (24 * 3600) }}天</div>
-				<div class="dividend-usdt-amount">分红USDT：{{ (item.receiveUSDT / 100).toFixed(2) }}</div>
-				<div class="dividend-received" v-if="item.isReceived === true">已领取</div>
+				<div class="dividend-buy-time">{{$t('分红时间：')}}{{ this.formatTimeString(item.timestamp * 1000) }}</div>
+				<div class="dividend-time-amount">{{$t('分红时长：')}}{{ item.receiveDuration / (24 * 3600) }}天</div>
+				<div class="dividend-usdt-amount">{{$t('分红USDT：')}}{{ (item.receiveUSDT / 100).toFixed(2) }}</div>
+				<div class="dividend-received" v-if="item.isReceived === true">{{$t('已领取')}}</div>
 			</div>
 		</div>
 		<ConfirmModal v-if="this.showConfirmDividendModal === true" @confirm="onConfirmDividend()"
@@ -40,7 +40,7 @@
 					     alt="radio unselected" v-if="this.selectedDividendType !== 'DURATION'">
 					<img class="confirm-dividend-select-icon" src="../assets/radio_selected.svg" alt="radio selected"
 					     v-if="this.selectedDividendType === 'DURATION'">
-					<div>天数：{{ this.formatDividendDuration(this.totalDuration) }}</div>
+					<div>{{$t('天数：')}}{{ this.formatDividendDuration(this.totalDuration) }}</div>
 				</div>
 				<div class="confirm-dividend-container-row" @click="onConfirmDividendRadioClicked('USDT')">
 					<img class="confirm-dividend-select-icon" src="../assets/radio_unselected.svg"
@@ -53,7 +53,7 @@
 		</ConfirmModal>
 	</div>
 	<div class="page-container" v-else>
-		参数错误
+		{{$t('参数错误')}}
 	</div>
 </template>
 <script>
@@ -268,7 +268,7 @@ export default {
 		async onConfirmDividend() {
 			if (this.dividendRecordCount === 0) {
 				if (window.Android && typeof window.Android.onEvent === 'function') {
-					window.Android.onEvent('showToast', JSON.stringify({msg: `没有可提现项`}))
+					window.Android.onEvent('showToast', JSON.stringify({msg: this.$t(`没有可提现项`)}))
 				}
 				// else if (window.chrome && window.chrome.webview) {
 				// 	window.chrome.webview.postMessage(JSON.stringify({
@@ -277,7 +277,7 @@ export default {
 				// 	}));
 				// }
 				else {
-					showToast(`没有可提现项`)
+					showToast(this.$t(`没有可提现项`))
 				}
 				return
 			}
@@ -289,7 +289,7 @@ export default {
 			const minimalUsdt = 1000
 			if (this.selectedDividendType === 'USDT' && this.totalUsdt < 1000) {
 				if (window.Android && typeof window.Android.onEvent === 'function') {
-					window.Android.onEvent('showToast', JSON.stringify({msg: `最小提现额度${(minimalUsdt / 100).toFixed(2)}`}))
+					window.Android.onEvent('showToast', JSON.stringify({msg: `${this.$t('最小提现额度')}${(minimalUsdt / 100).toFixed(2)}`}))
 				}
 				// else if (window.chrome && window.chrome.webview) {
 				// 	window.chrome.webview.postMessage(JSON.stringify({
@@ -298,13 +298,13 @@ export default {
 				// 	}));
 				// }
 				else {
-					showToast(`最小提现额度${(minimalUsdt / 100).toFixed(2)}`)
+					showToast(`${this.$t('最小提现额度')}${(minimalUsdt / 100).toFixed(2)}`)
 				}
 				return
 			}
 
 			if (window.Android && typeof window.Android.onEvent === 'function') {
-				window.Android.onEvent('showToast', JSON.stringify({msg: `请联系客服进行提现操作`}))
+				window.Android.onEvent('showToast', JSON.stringify({msg: this.$t(`请联系客服进行提现操作`)}))
 			}
 			// else if (window.chrome && window.chrome.webview) {
 			// 	window.chrome.webview.postMessage(JSON.stringify({
@@ -313,7 +313,7 @@ export default {
 			// 	}));
 			// }
 			else {
-				showToast(`请联系客服进行提现操作`)
+				showToast(this.$t(`请联系客服进行提现操作`))
 			}
 		},
 		onCancelDividend() {
@@ -344,7 +344,7 @@ export default {
 				})
 				if (response && response?.code === 200) {
 					if (window.Android && typeof window.Android.onEvent === 'function') {
-						window.Android.onEvent('showToast', JSON.stringify({msg: `操作成功！`}))
+						window.Android.onEvent('showToast', JSON.stringify({msg: this.$t(`操作成功！`)}))
 					}
 					// else if (window.chrome && window.chrome.webview) {
 					// 	window.chrome.webview.postMessage(JSON.stringify({
@@ -353,7 +353,7 @@ export default {
 					// 	}));
 					// }
 					else {
-						showToast(`操作成功！`)
+						showToast(this.$t(`操作成功！`))
 					}
 					this.showConfirmDividendModal = false
 					await this.getDividendRecord()

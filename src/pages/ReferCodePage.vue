@@ -1,26 +1,25 @@
 <template>
 	<div class="page-container" v-if="this.canShowContent === true">
-		<div class="refer-code-label">分享码</div>
+		<div class="refer-code-label">{{$t('分享码')}}</div>
 		<div class="refer-code-container" @click="this.copyReferCode()">
 			<div class="refer-code-wrapper">{{ this.referCode }}</div>
 			<img class="refer-code-copy-btn" src="../assets/copy.svg" alt="copy">
 		</div>
 		<div class="refer-link-container" @click="this.copyReferLink()">
-			<div class="refer-link-wrapper">点此复制分享链接</div>
+			<div class="refer-link-wrapper">{{$t('点此复制分享链接')}}</div>
 			<img class="refer-code-copy-btn" src="../assets/link.svg" alt="link">
 		</div>
 
 		<div class="manual-container">
-			<div class="manual-title">使用指南</div>
-			<div class="manual-content">1. 将您的分享码发送给好友，您的好友在注册时输入分享码；</div>
-			<div class="manual-content">2. 您好友的试用时间将会翻倍；</div>
-			<div class="manual-content">3.
-				每当您的好友购买会员时长，您将获得购买时长的20%作为奖励，或以USDT方式提现至您的数字钱包。
+			<div class="manual-title">{{$t('使用指南')}}</div>
+			<div class="manual-content">{{$t('1. 将您的分享码发送给好友，您的好友在注册时输入分享码；')}}</div>
+			<div class="manual-content">{{$t('2. 您好友的试用时间将会翻倍；')}}</div>
+			<div class="manual-content">{{$t('3. 每当您的好友购买会员时长，您将获得购买时长的20%作为奖励，或以USDT方式提现至您的数字钱包。')}}
 			</div>
 		</div>
 
 		<div class="open-reference-record-page" @click="this.onReferenceRecord()">
-			<div class="open-reference-record-btn">查看分享记录</div>
+			<div class="open-reference-record-btn">{{$t('查看分享记录')}}</div>
 			<img src="../assets/right-arrow-primary.svg" alt="right arrow primary"></div>
 	</div>
 	<div class="page-container" v-else>
@@ -134,7 +133,7 @@ export default {
 					type: 'copyReferCode',
 					referCode: this.referCode
 				}));
-				showToast('复制成功')
+				showToast(this.$t('复制成功'))
 			}
 		},
 		onReferenceRecord(url) {
@@ -146,7 +145,7 @@ export default {
 					type: 'openReferenceRecordPage'
 				}));
 			} else {
-				showToast('跳转分享记录页面')
+				showToast(this.$t('跳转分享记录页面'))
 			}
 		},
 		copyReferLink() {
@@ -158,7 +157,7 @@ export default {
 					type: 'copyReferLink',
 					referLink: this.referLink
 				}));
-				showToast('复制成功')
+				showToast(this.$t('复制成功'))
 			}
 
 		}

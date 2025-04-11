@@ -1,11 +1,11 @@
 <template>
 	<div class="page-container" v-if="this.canShowContent === true">
-		<div class="create-feedback-title">请选择反馈的问题类型</div>
-		<div class="create-feedback-sub-title">准确详细的反馈将优先回复，信息不全/不准确的工单将不予回复。</div>
+		<div class="create-feedback-title">{{$t("请选择反馈的问题类型")}}</div>
+		<div class="create-feedback-sub-title">{{$t("准确详细的反馈将优先回复，信息不全/不准确的工单将不予回复。")}}</div>
 		<hr>
 		<div class="breadcrumb-container" v-if="this.stepFlow.length>0">
 			<div v-for="(item, index) in this.stepFlow" :key="item.item" class="breadcrumb-item">
-				<div class="breadcrumb-label">{{ item.label }}</div>
+				<div class="breadcrumb-label">{{ this.getTopicLabel(item) }}</div>
 				<img src="../assets/right-arrow-small.svg" class="breadcrumb-divider"
 				     v-if="index < this.stepFlow.length -1" alt="arrow"/>
 			</div>
@@ -13,22 +13,22 @@
 		<div class="topic-list-container">
 			<div v-for="item in this.getCurrentTopicList" :key="item.key" class="feedback-topic-card"
 			     @click="onTopicClicked(item)">
-				<div class="feedback-topic-label">{{ item.label }}</div>
+				<div class="feedback-topic-label">{{ this.getTopicLabel(item) }}</div>
 				<img src="../assets/right-arrow.svg" alt="right arrow">
 			</div>
 		</div>
 		<p v-if="this.getCurrentSelectedItem && this.getCurrentSelectedItem?.solution" class="feedback-topic-solution">
-			{{ this.getCurrentSelectedItem.solution }}
+			{{ this.getDefaultLang() === 'en' ? this.getCurrentSelectedItem.solutionEn : this.getCurrentSelectedItem.solution }}
 		</p>
 		<div v-if="this.getCurrentSelectedItem && this.getCurrentSelectedItem?.additional"
 		     class="feedback-topic-description">
-			{{ this.getCurrentSelectedItem.additional }}
+			{{ this.getDefaultLang() === 'en' ? this.getCurrentSelectedItem.additionalEn : this.getCurrentSelectedItem.additional }}
 		</div>
 		<textarea v-if="this.getCurrentSelectedItem && !this.getCurrentSelectedItem.next"
-		          placeholder="请在此输入反馈信息" rows="5" v-model='this.ticketContent'/>
+		          :placeholder="$t('请在此输入反馈信息')"  rows="5" v-model='this.ticketContent'/>
 
 		<div class="feedback-add-attachments" v-if="this.showSubmit()">
-			<div class="feedback-add-attachments-label">添加图片：</div>
+			<div class="feedback-add-attachments-label">{{$t("添加图片：")}}</div>
 
 			<div class="uploaded-images-container">
 				<template v-for="item in this.ticketImageList" :key="item">
@@ -43,11 +43,11 @@
 
 			<div class="upload-btn-container" @click="this.onUploadImage" v-if="this.inUploadingImage === false">
 				<img class="upload-btn-container-image" src="../assets/plus_white.svg" alt="plus">
-				<div class="upload-btn-container-text">点击添加</div>
+				<div class="upload-btn-container-text">{{$t("点击添加")}}</div>
 			</div>
 
 			<div class="upload-progress-bar-container" v-if="this.inUploadingImage === true">
-				<div class="upload-progress-text">正在上传 {{ this.uploadingProgressPercentage }}%</div>
+				<div class="upload-progress-text">{{$t("正在上传")}} {{ this.uploadingProgressPercentage }}%</div>
 				<div class="upload-progress-bar-bg">
 					<div class="upload-progress-bar" :style="this.getProgressBarStyle()"/>
 				</div>
@@ -58,16 +58,16 @@
 		</div>
 
 		<div class="feedback-btn-container" v-if="this.stepFlow.length > 0">
-			<div class="feedback-last-step" @click="onLastStep()">上一步</div>
-			<div class="feedback-submit-btn" v-if="this.showSubmit()" @click="onSubmitFeedback()">提交</div>
+			<div class="feedback-last-step" @click="onLastStep()">{{$t("上一步")}}</div>
+			<div class="feedback-submit-btn" v-if="this.showSubmit()" @click="onSubmitFeedback()">{{$t("提交")}}</div>
 		</div>
 
 		<ImageViewer v-if="this.showImage === true" :imageUrl="this.imageUrl" @close="this.onImageViewerClosed()"/>
-		<ConfirmModal v-if="this.showConfirmModal === true" :confirmText="'确认删除图片？'"
+		<ConfirmModal v-if="this.showConfirmModal === true" :confirmText="$t('确认删除图片？')"
 		              @confirm="this.confirmDeleteImage()" @cancel="this.onModalCancel()"/>
 	</div>
 	<div class="page-container" v-else>
-		参数错误
+		{{$t("参数错误")}}
 	</div>
 </template>
 <script>
@@ -80,7 +80,8 @@ import {
 	checkFile,
 	postRequestAsync,
 	hideLoading,
-	showLoading
+	showLoading,
+	getDefaultLang
 } from "@/utils/methods";
 import ImageViewer from "@/components/ImageViewer.vue";
 import ConfirmModal from "@/components/ConfirmModal.vue";
@@ -122,6 +123,16 @@ export default {
 		}
 	},
 	methods: {
+		getDefaultLang() {
+			return getDefaultLang()
+		},
+		getTopicLabel(item) {
+			const lang = getDefaultLang()
+			if (lang === 'en') {
+				return item.labelEn
+			}
+			return item.label
+		},
 		async initPage(isNew = true) {
 			if (window.Android && typeof window.Android.onEvent === 'function') {
 				window.Android.onEvent('showLoading', JSON.stringify({tag: 'initPage'}))
@@ -180,7 +191,7 @@ export default {
 		onUploadImage() {
 			if (this.ticketImageList.length >= 4) {
 				if (window.Android && typeof window.Android.onEvent === 'function') {
-					window.Android.onEvent('showToast', JSON.stringify({msg: '达到工单图片上传上限'}))
+					window.Android.onEvent('showToast', JSON.stringify({msg: this.$t('达到工单图片上传上限')}))
 				}
 					// else if (window.chrome && window.chrome.webview) {
 					// 	window.chrome.webview.postMessage(JSON.stringify({
@@ -189,7 +200,7 @@ export default {
 					// 	}));
 				// }
 				else {
-					showToast('达到工单图片上传上限')
+					showToast(this.$t('达到工单图片上传上限'))
 				}
 				return
 			}
@@ -205,31 +216,19 @@ export default {
 
 			if (verifyResult === 'FILE_NOT_SUPPORT') {
 				if (window.Android && typeof window.Android.onEvent === 'function') {
-					window.Android.onEvent('showToast', JSON.stringify({msg: '支持的文件类型：png, jpg'}))
+					window.Android.onEvent('showToast', JSON.stringify({msg: this.$t("支持的文件类型：png, jpg")}))
 				}
-					// else if (window.chrome && window.chrome.webview) {
-					// 	window.chrome.webview.postMessage(JSON.stringify({
-					// 		type: 'showToast',
-					// 		msg: '支持的文件类型：png, jpg'
-					// 	}));
-				// }
 				else {
-					showToast('支持的文件类型：png, jpg')
+					showToast(this.$t("支持的文件类型：png, jpg"))
 				}
 				return
 			}
 			if (verifyResult === 'FILE_TOO_LARGE') {
 				if (window.Android && typeof window.Android.onEvent === 'function') {
-					window.Android.onEvent('showToast', JSON.stringify({msg: '文件不大于5M'}))
+					window.Android.onEvent('showToast', JSON.stringify({msg: this.$t("文件不大于5M")}))
 				}
-					// else if (window.chrome && window.chrome.webview) {
-					// 	window.chrome.webview.postMessage(JSON.stringify({
-					// 		type: 'showToast',
-					// 		msg: '文件不大于5M'
-					// 	}));
-				// }
 				else {
-					showToast('文件不大于5M')
+					showToast(this.$t("文件不大于5M"))
 				}
 				return
 			}
@@ -248,16 +247,10 @@ export default {
 		},
 		updateUploadImageSuccess(data) {
 			if (window.Android && typeof window.Android.onEvent === 'function') {
-				window.Android.onEvent('showToast', JSON.stringify({msg: '上传成功'}))
+				window.Android.onEvent('showToast', JSON.stringify({msg: this.$t("上传成功")}))
 			}
-				// else if (window.chrome && window.chrome.webview) {
-				// 	window.chrome.webview.postMessage(JSON.stringify({
-				// 		type: 'showToast',
-				// 		msg: '上传成功'
-				// 	}));
-			// }
 			else {
-				showToast('上传成功')
+				showToast(this.$t("上传成功"))
 			}
 			this.inUploadingImage = false
 			if (data?.msg?.ticketId) {
@@ -269,47 +262,29 @@ export default {
 		},
 		updateUploadImageFailed() {
 			if (window.Android && typeof window.Android.onEvent === 'function') {
-				window.Android.onEvent('showToast', JSON.stringify({msg: '上传失败'}))
+				window.Android.onEvent('showToast', JSON.stringify({msg: this.$t("上传失败")}))
 			}
-				// else if (window.chrome && window.chrome.webview) {
-				// 	window.chrome.webview.postMessage(JSON.stringify({
-				// 		type: 'showToast',
-				// 		msg: '上传失败'
-				// 	}));
-			// }
 			else {
-				showToast('上传失败')
+				showToast(this.$t("上传失败"))
 			}
 			this.inUploadingImage = false
 		},
 		async onSubmitFeedback() {
 			if (!this.ticketSessionId) {
 				if (window.Android && typeof window.Android.onEvent === 'function') {
-					window.Android.onEvent('showToast', JSON.stringify({msg: '参数错误'}))
+					window.Android.onEvent('showToast', JSON.stringify({msg: this.$t("参数错误")}))
 				}
-					// else if (window.chrome && window.chrome.webview) {
-					// 	window.chrome.webview.postMessage(JSON.stringify({
-					// 		type: 'showToast',
-					// 		msg: '参数错误'
-					// 	}));
-				// }
 				else {
-					showToast('参数错误')
+					showToast(this.$t("参数错误"))
 				}
 				return
 			}
 			if (!this.ticketContent) {
 				if (window.Android && typeof window.Android.onEvent === 'function') {
-					window.Android.onEvent('showToast', JSON.stringify({msg: '反馈信息不能为空'}))
+					window.Android.onEvent('showToast', JSON.stringify({msg: this.$t("反馈信息不能为空")}))
 				}
-					// else if (window.chrome && window.chrome.webview) {
-					// 	window.chrome.webview.postMessage(JSON.stringify({
-					// 		type: 'showToast',
-					// 		msg: '反馈信息不能为空'
-					// 	}));
-				// }
 				else {
-					showToast('反馈信息不能为空')
+					showToast(this.$t("反馈信息不能为空"))
 				}
 				return
 			}
@@ -325,12 +300,6 @@ export default {
 				if (window.Android && typeof window.Android.onEvent === 'function') {
 					window.Android.onEvent('showLoading', JSON.stringify({tag: 'onSubmitFeedback'}))
 				}
-					// else if (window.chrome && window.chrome.webview) {
-					// 	window.chrome.webview.postMessage(JSON.stringify({
-					// 		type: 'showLoading',
-					// 		tag: 'onSubmitFeedback'
-					// 	}));
-				// }
 				else {
 					showLoading()
 				}
@@ -349,7 +318,7 @@ export default {
 							type: 'feedbackSubmitSuccess'
 						}));
 					} else {
-						showToast('提交成功')
+						showToast(this.$t("提交成功"))
 					}
 
 					return
@@ -357,28 +326,18 @@ export default {
 
 
 				if (window.Android && typeof window.Android.onEvent === 'function') {
-					window.Android.onEvent('showToast', JSON.stringify({msg: '提交失败'}))
+					window.Android.onEvent('showToast', JSON.stringify({msg: this.$t("提交失败")}))
 				}
-					// else if (window.chrome && window.chrome.webview) {
-					// 	window.chrome.webview.postMessage(JSON.stringify({
-					// 		type: 'showToast',
-					// 		msg: '提交失败'
-					// 	}));
-				// }
+
 				else {
-					showToast('提交失败')
+					showToast(this.$t("提交失败"))
 				}
 
 			} finally {
 				if (window.Android && typeof window.Android.onEvent === 'function') {
 					window.Android.onEvent('hideLoading', JSON.stringify({tag: 'onSubmitFeedback'}))
 				}
-					// else if (window.chrome && window.chrome.webview) {
-					// 	window.chrome.webview.postMessage(JSON.stringify({
-					// 		type: 'hideLoading',
-					// 		tag: 'onSubmitFeedback'
-					// 	}));
-				// }
+
 				else {
 					hideLoading()
 				}
@@ -411,12 +370,7 @@ export default {
 				if (window.Android && typeof window.Android.onEvent === 'function') {
 					window.Android.onEvent('showLoading', JSON.stringify({tag: 'confirmDeleteImage'}))
 				}
-					// else if (window.chrome && window.chrome.webview) {
-					// 	window.chrome.webview.postMessage(JSON.stringify({
-					// 		type: 'showLoading',
-					// 		tag: 'confirmDeleteImage'
-					// 	}));
-				// }
+
 				else {
 					showLoading()
 				}
@@ -431,7 +385,7 @@ export default {
 
 
 					if (window.Android && typeof window.Android.onEvent === 'function') {
-						window.Android.onEvent('showToast', JSON.stringify({msg: '删除成功'}))
+						window.Android.onEvent('showToast', JSON.stringify({msg: this.$t("删除成功")}))
 					}
 						// else if (window.chrome && window.chrome.webview) {
 						// 	window.chrome.webview.postMessage(JSON.stringify({
@@ -440,7 +394,7 @@ export default {
 						// 	}));
 					// }
 					else {
-						showToast('删除成功')
+						showToast(this.$t("删除成功"))
 					}
 
 					this.showConfirmModal = false
@@ -448,7 +402,7 @@ export default {
 				} else {
 
 					if (window.Android && typeof window.Android.onEvent === 'function') {
-						window.Android.onEvent('showToast', JSON.stringify({msg: '删除失败'}))
+						window.Android.onEvent('showToast', JSON.stringify({msg: this.$t("删除失败")}))
 					}
 						// else if (window.chrome && window.chrome.webview) {
 						// 	window.chrome.webview.postMessage(JSON.stringify({
@@ -457,7 +411,7 @@ export default {
 						// 	}));
 					// }
 					else {
-						showToast('删除失败')
+						showToast(this.$t("删除失败"))
 					}
 
 				}

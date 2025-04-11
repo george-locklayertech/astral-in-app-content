@@ -15,6 +15,12 @@ const urlList = [
 	'https://rev1.goalphacloud.com',
 ]
 
+function getDefaultLang () {
+	const urlParams = new URLSearchParams(window.location.search)
+	const langParam = urlParams.get('lang')
+	return langParam === 'en' ? 'en' : 'zh'
+}
+
 async function getServerUrl (index = 0) {
 
 	if (server) {
@@ -247,5 +253,6 @@ export {
 	checkFile,
 	showLoading,
 	hideLoading,
-	getServerUrl
+	getServerUrl,
+	getDefaultLang
 }

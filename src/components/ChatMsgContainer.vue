@@ -2,7 +2,7 @@
 	<div class="chat-msg-container-cs" v-if="this.chatItem?.isClientChat !== true">
 		<div class="chat-msg-icon-container">
 			<img src="../assets/cs.svg" alt="customer service" class="chat-msg-icon">
-			<div class="chat-msg-icon-text">客服</div>
+			<div class="chat-msg-icon-text">{{$t('客服')}}</div>
 		</div>
 		<div class="chat-msg-content-container-cs">
 			<div class="chat-msg-content">
@@ -23,7 +23,7 @@
 
 		<div class="chat-msg-icon-container">
 			<img src="../assets/user.svg" alt="user" class="chat-msg-icon">
-			<div class="chat-msg-icon-text">我</div>
+			<div class="chat-msg-icon-text">{{$t('我')}}</div>
 		</div>
 	</div>
 </template>

@@ -2,44 +2,44 @@
 	<div class="main-container">
 		<div class="container">
 			<div class="column">
-				<h2>搜索引擎</h2>
+				<div class="header-title">{{$t("搜索引擎")}}</div>
 				<div class="web-list-container">
 					<div class="web-list-wrapper">
 						<div class="web-list-container-item" @click="onRedirect('https://www.google.com/ncr')">
 							<div class="site-icon">
 								<img class="web-logo" src="../assets/logo/google.svg" alt="google">
 							</div>
-							谷歌 (google)
+							{{$t("谷歌 (google)")}}
 						</div>
 						<div class="web-list-container-item" @click="onRedirect('https://www.bing.com/')">
 							<div class="site-icon">
 								<img class="web-logo" src="../assets/logo/bing.svg" alt="google">
 							</div>
-							必应 (Bing)
+							{{$t("必应 (Bing)")}}
 						</div>
 						<div class="web-list-container-item" @click="onRedirect('https://www.yahoo.com/')">
 							<div class="site-icon">
 								<img class="web-logo" src="../assets/logo/yahoo.svg" alt="google">
 							</div>
-							雅虎 (Yahoo)
+							{{$t("雅虎 (Yahoo)")}}
 						</div>
 					</div>
 
 				</div>
-				<h2>社交媒体</h2>
+				<div class="header-title">{{$t("社交媒体")}}</div>
 				<div class="web-list-container">
 					<div class="web-list-wrapper">
 						<div class="web-list-container-item" @click="onRedirect('https://www.facebook.com/')">
 							<div class="site-icon">
 								<img class="web-logo" src="../assets/logo/facebook.svg" alt="facebook">
 							</div>
-							脸书 (Facebook)
+							{{$t("脸书 (Facebook)")}}
 						</div>
 						<div class="web-list-container-item" @click="onRedirect('https://telegram.org/')">
 							<div class="site-icon">
 								<img class="web-logo" src="../assets/logo/telegram.svg" alt="telegram">
 							</div>
-							电报 (Telegram)
+							{{$t("电报 (Telegram)")}}
 						</div>
 						<div class="web-list-container-item" @click="onRedirect('https://www.instagram.com/')">
 							<div class="site-icon">
@@ -52,24 +52,24 @@
 							<div class="site-icon">
 								<img class="web-logo" src="../assets/logo/x.svg" alt="x">
 							</div>
-							X （推特）
+							{{$t("X （推特）")}}
 						</div>
 					</div>
 				</div>
-				<h2>视频网站</h2>
+				<div class="header-title">{{$t("视频网站")}}</div>
 
 				<div class="web-list-container">
 					<div class="web-list-wrapper">
 						<div class="web-list-container-item" @click="onRedirect('https://www.youtube.com/')">
 							<div class="site-icon"><img class="web-logo" src="../assets/logo/youtube.svg" alt="youtube">
 							</div>
-							油管 (Youtube)
+							{{$t("油管 (Youtube)")}}
 						</div>
 						<div class="web-list-container-item" @click="onRedirect('https://www.netflix.com/')">
 							<div class="site-icon">
 								<img class="web-logo" src="../assets/logo/netflix.svg" alt="netflix">
 							</div>
-							奈飞 (Netflix)
+							{{$t("奈飞 (Netflix)")}}
 						</div>
 						<div class="web-list-container-item" @click="onRedirect('https://www.tiktok.com/')">
 							<div class="site-icon">
@@ -91,13 +91,13 @@
 						</div>
 					</div>
 				</div>
-				<h2>电商网站</h2>
+				<div class="header-title">{{$t("电商网站")}}</div>
 				<div class="web-list-container">
 					<div class="web-list-wrapper">
 						<div class="web-list-container-item" @click="onRedirect('https://www.amazon.com/')">
 							<div class="site-icon"><img class="web-logo" src="../assets/logo/amazon.svg" alt="amazon">
 							</div>
-							亚马逊 (Amazon)
+							{{$t("亚马逊 (Amazon)")}}
 						</div>
 						<div class="web-list-container-item" @click="onRedirect('https://www.ebay.com/')">
 							<div class="site-icon"><img class="web-logo" src="../assets/logo/ebay.svg" alt="ebay"></div>
@@ -116,7 +116,7 @@
 					</div>
 				</div>
 
-				<h2>AI网站</h2>
+				<div class="header-title">{{$t("AI网站")}}</div>
 				<div class="web-list-container">
 					<div class="web-list-wrapper">
 						<div class="web-list-container-item" @click="onRedirect('https://openai.com/')">
@@ -175,6 +175,13 @@ body {
 	margin: 0;
 	padding: 0;
 	background-color: #f0f0f0;
+}
+
+.header-title {
+	color: #e6d5b8;
+	border-bottom: 2px solid #e6d5b8;
+	font-size: 1.3em;
+	font-weight: bold;
 }
 
 h1 {

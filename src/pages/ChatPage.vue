@@ -1,7 +1,7 @@
 <template>
 	<div class="page-container chat-container" v-if="this.canShowContent === true">
 		<div class="chat-page-header" ref="catInfoContainer">
-			<div class="chat-page-header-label">反馈类型：</div>
+			<div class="chat-page-header-label">{{ $t("反馈类型：") }}</div>
 
 			<div class="breadcrumb-container" v-if="this.topicRecord?.topicType.length>0">
 				<div v-for="(item, index) in this.topicRecord?.topicType" :key="item.item" class="breadcrumb-item">
@@ -11,18 +11,18 @@
 				</div>
 			</div>
 			<div class="chat-page-header-item-container">
-				<div class="chat-page-header-label">问题描述：</div>
+				<div class="chat-page-header-label">{{ $t("问题描述：") }}</div>
 				<div class="chat-page-header-content">{{ this.topicRecord?.userDescription }}</div>
 			</div>
 
 
 			<div class="chat-page-header-item-container">
-				<div class="chat-page-header-label">工单状态：<span
-					:style="this.getStateStyle(this.topicRecord)">{{ this.topicRecord?.topicState }}</span></div>
+				<div class="chat-page-header-label">{{ $t("工单状态：") }}<span
+					:style="this.getStateStyle(this.topicRecord)">{{ $t(this.topicRecord?.topicState) }}</span></div>
 			</div>
 
 			<div class="chat-page-header-item-container" v-if="this.topicRecord?.images.length>0">
-				<div class="chat-page-header-label">工单图片：</div>
+				<div class="chat-page-header-label">{{ $t("工单图片：") }}</div>
 				<div class="uploaded-images-container">
 					<template v-for="item in this.topicRecord?.images" :key="item">
 						<div class="uploaded-image-container" @click="this.onImageClicked(item)">
@@ -39,13 +39,13 @@
 			</div>
 		</div>
 		<div class="chat-input-container">
-			<textarea v-model='this.chatContent' placeholder="请在此输入信息"></textarea>
-			<div class="send-chat-btn" @click="this.onSendChat">发送</div>
+			<textarea v-model='this.chatContent' :placeholder="$t('请在此输入信息')"></textarea>
+			<div class="send-chat-btn" @click="this.onSendChat">{{ $t("发送") }}</div>
 		</div>
 		<ImageViewer v-if="this.showImage === true" :imageUrl="this.imageUrl" @close="this.onImageViewerClosed()"/>
 	</div>
 	<div class="page-container" v-else>
-		参数错误
+		{{ $t("参数错误") }}
 	</div>
 </template>
 
@@ -193,9 +193,9 @@ export default {
 				if (response && response?.code === 200) {
 
 					if (window.Android && typeof window.Android.onEvent === 'function') {
-						window.Android.onEvent('showToast', JSON.stringify({msg: '发送成功'}))
+						window.Android.onEvent('showToast', JSON.stringify({msg: this.$t('发送成功')}))
 					} else {
-						showToast('发送成功')
+						showToast(this.$t('发送成功'))
 					}
 
 					this.chatContent = null
@@ -206,9 +206,9 @@ export default {
 						window.Android.onEvent('chatSendFail', '')
 					} else {
 						if (window.Android && typeof window.Android.onEvent === 'function') {
-							window.Android.onEvent('showToast', JSON.stringify({msg: '发送失败'}))
+							window.Android.onEvent('showToast', JSON.stringify({msg: this.$t('发送失败')}))
 						} else {
-							showToast('发送失败')
+							showToast(this.$t('发送失败'))
 						}
 					}
 				}
