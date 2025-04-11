@@ -355,7 +355,7 @@ export default {
 					else {
 						showToast(this.$t(`操作成功！`))
 					}
-					this.showConfirmDividendModal = false
+          this.showConfirmDividendModal = false
 					await this.getDividendRecord()
 				}
 

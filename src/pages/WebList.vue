@@ -161,7 +161,13 @@ export default {
 					type: 'openWebsite',
 					url: url
 				}));
-			} else {
+			} else if (window.webkit && window.webkit.messageHandlers) {
+        const message = {
+          type: "openWebsite",
+          url: url
+        };
+        window.webkit.messageHandlers.appInterface.postMessage(message);
+      } else {
 				window.open(url, '_blank');
 			}
 		}
