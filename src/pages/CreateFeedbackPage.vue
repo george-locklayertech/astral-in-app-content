@@ -348,7 +348,12 @@ export default {
 						window.chrome.webview.postMessage(JSON.stringify({
 							type: 'feedbackSubmitSuccess'
 						}));
-					} else {
+					} else if (window.webkit && window.webkit.messageHandlers) {
+            const message = {
+              type: "feedbackSubmitSuccess"
+            };
+            window.webkit.messageHandlers.appInterface.postMessage(message);
+          } else {
 						showToast('提交成功')
 					}
 

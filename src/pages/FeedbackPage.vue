@@ -101,6 +101,12 @@ export default {
           type: 'onTopicClicked',
           topicId: topicId
         }));
+      } else if (window.webkit && window.webkit.messageHandlers) {
+        const message = {
+          type: "onTopicClicked",
+          topicId: topicId
+        };
+        window.webkit.messageHandlers.appInterface.postMessage(message);
       }
     },
     onNewFeedback() {
