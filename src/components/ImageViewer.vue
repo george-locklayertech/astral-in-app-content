@@ -19,7 +19,7 @@ export default {
 }
 </script>
 <style scoped>
-.image-view-container{
+.image-view-container {
 	position: fixed;
 	width: 100%;
 	height: 100%;
@@ -34,12 +34,12 @@ export default {
 	left: 0;
 }
 
-.image-view-img{
+.image-view-img {
 	max-width: 100%;
 	max-height: 80%;
 }
 
-.image-viewer-close{
+.image-viewer-close {
 	width: 3em;
 	position: fixed;
 	right: 1em;
