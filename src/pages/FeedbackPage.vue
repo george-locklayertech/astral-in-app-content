@@ -1,26 +1,25 @@
 <template>
   <div class="page-container" v-if="this.canShowContent === true">
-    <div class="feedback-btn" @click="this.onNewFeedback()">新建问题反馈</div>
+    <div class="feedback-btn" @click="this.onNewFeedback()">{{ $t('新建问题反馈') }}</div>
 
     <div class="feedback-des-container">
-      <div class="feedback-des-title">我的反馈</div>
-      <div class="feedback-des-content">反馈问题处理时间：10:00~23:00（中国区时间），我们将
-        尽快回复您，请耐心等待，稍安勿躁。
+      <div class="feedback-des-title">{{ $t('我的反馈') }}</div>
+      <div class="feedback-des-content">{{ $t('反馈问题处理时间：10:00~23:00（中国区时间），我们将尽快回复您，请耐心等待，稍安勿躁。') }}
       </div>
     </div>
     <div class="feedback-empty-container" v-if="this.topicList.length === 0">
       <img class="feedback-empty-icon" src="../assets/empty.svg" alt="empty">
-      <div class="feedback-empty-text">空</div>
+      <div class="feedback-empty-text">{{ $t('空') }}</div>
     </div>
     <div class="feedback-topic-list-container" v-else>
       <div v-for="item in this.topicList" :key="item.item" class="feedback-topic-list-item-wrapper"
            @click="this.onTopicClicked(item.feedbackTopicId)">
         <div class="feedback-topic-list-item">
           <div class="feedback-topic-list-item-label">{{ this.getTopicLabel(item.userDescription) }}</div>
-          <div class="feedback-topic-list-item-state">状态：<span
-              :style="this.getStateStyle(item)">{{ item.topicState }}</span></div>
-          <div class="feedback-topic-list-item-created-time">创建时间：{{ item.createdTimeString }}</div>
-          <div class="feedback-topic-list-item-update-time">更新时间：{{ item.updatedTimeString }}</div>
+          <div class="feedback-topic-list-item-state">{{ $t('状态：') }}<span
+              :style="this.getStateStyle(item)">{{ $t(item.topicState) }}</span></div>
+          <div class="feedback-topic-list-item-created-time">{{ $t('创建时间：') }}{{ item.createdTimeString }}</div>
+          <div class="feedback-topic-list-item-update-time">{{ $t('更新时间：') }}{{ item.updatedTimeString }}</div>
         </div>
         <div>
           <img src="../assets/right-arrow.svg" alt="right arrow">
@@ -29,7 +28,7 @@
     </div>
   </div>
   <div class="page-container" v-else>
-    参数错误
+    {{ $t('参数错误') }}
   </div>
 </template>
 
@@ -55,12 +54,6 @@ export default {
       if (window.Android && typeof window.Android.onEvent === 'function') {
         window.Android.onEvent('showLoading', JSON.stringify({tag: 'initPage'}))
       }
-          // else if (window.chrome && window.chrome.webview) {
-          // 	window.chrome.webview.postMessage(JSON.stringify({
-          // 		type: 'showLoading',
-          // 		tag: 'initPage'
-          // 	}));
-      // }
       else {
         showLoading()
       }
@@ -80,12 +73,6 @@ export default {
         if (window.Android && typeof window.Android.onEvent === 'function') {
           window.Android.onEvent('hideLoading', JSON.stringify({tag: 'initPage'}))
         }
-            // else if (window.chrome && window.chrome.webview) {
-            // 	window.chrome.webview.postMessage(JSON.stringify({
-            // 		type: 'hideLoading',
-            // 		tag: 'initPage'
-            // 	}));
-        // }
         else {
           hideLoading()
         }
@@ -132,12 +119,6 @@ export default {
         if (window.Android && typeof window.Android.onEvent === 'function') {
           window.Android.onEvent('showLoading', JSON.stringify({tag: 'getAllTopics'}))
         }
-            // else if (window.chrome && window.chrome.webview) {
-            // 	window.chrome.webview.postMessage(JSON.stringify({
-            // 		type: 'showLoading',
-            // 		tag: 'getAllTopics'
-            // 	}));
-        // }
         else {
           showLoading()
         }
@@ -154,12 +135,6 @@ export default {
         if (window.Android && typeof window.Android.onEvent === 'function') {
           window.Android.onEvent('hideLoading', JSON.stringify({tag: 'getAllTopics'}))
         }
-            // else if (window.chrome && window.chrome.webview) {
-            // 	window.chrome.webview.postMessage(JSON.stringify({
-            // 		type: 'hideLoading',
-            // 		tag: 'getAllTopics'
-            // 	}));
-        // }
         else {
           hideLoading()
         }

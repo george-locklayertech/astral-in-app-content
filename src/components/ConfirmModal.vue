@@ -6,8 +6,8 @@
 			</div>
 			<slot></slot>
 			<div class="confirm-box-btn-container">
-				<div class="cancel-btn" @click="this.onCancel()">取消</div>
-				<div class="confirm-btn" @click="this.onConfirm()">确认</div>
+				<div class="cancel-btn" @click="this.onCancel()">{{$t('取消')}}</div>
+				<div class="confirm-btn" @click="this.onConfirm()">{{$t('确认')}}</div>
 			</div>
 		</div>
 	</div>

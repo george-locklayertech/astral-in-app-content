@@ -15,7 +15,7 @@ const urlList = [
 	'https://rev1.goalphacloud.com',
 ]
 
-async function getServerUrl (index = 0) {
+async function getServerUrl(index = 0) {
 
 	if (server) {
 		return
@@ -40,8 +40,7 @@ async function getServerUrl (index = 0) {
 	} finally {
 		if (window.Android && typeof window.Android.onEvent === 'function') {
 			window.Android.onEvent('hideLoading', JSON.stringify({tag: 'getServerUrl'}))
-		}
-		else {
+		} else {
 			hideLoading()
 		}
 	}
