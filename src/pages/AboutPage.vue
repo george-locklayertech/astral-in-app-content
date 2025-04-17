@@ -21,8 +21,23 @@ export default {
 	},
 	methods: {
 		onRedirect() {
+			const officialWeb = 'https://www.nebulabinarycloud.cc/'
 			if (window.Android && typeof window.Android.onEvent === 'function') {
-				window.Android.onEvent('openBrowser', JSON.stringify({msg: this.$t('发送成功')}))
+				// 触发自定义事件
+				window.Android.onEvent('openBrowser', JSON.stringify({url: officialWeb}));
+			} else if (window.chrome && window.chrome.webview) {
+				window.chrome.webview.postMessage(JSON.stringify({
+					type: 'openWebsite',
+					url: officialWeb
+				}));
+			} else if (window.webkit && window.webkit.messageHandlers) {
+				const message = {
+					type: "openWebsite",
+					url: officialWeb
+				};
+				window.webkit.messageHandlers.appInterface.postMessage(message);
+			} else {
+				window.open(officialWeb, '_blank');
 			}
 		}
 	}
