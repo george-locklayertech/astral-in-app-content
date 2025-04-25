@@ -167,5 +167,6 @@ export default {
 	"三、访问谷歌google.com后重定向到google.cn/m：": "III. Redirected to google.cn/m after accessing google.com:",
 	"更改访问域名为google.com/ncr；": "Change the access domain to google.com/ncr;",
 	"四、退出后自动登出：": "IV. Auto logout after exiting:",
-	"这种情况应该是在加载节点的时候退出了应用。这是一项保护机制，请尽量不要在加载节点时退出。": "This situation usually occurs when you exit the application while loading nodes. This is a protection mechanism, please try not to exit while loading nodes."
+	"这种情况应该是在加载节点的时候退出了应用。这是一项保护机制，请尽量不要在加载节点时退出。": "This situation usually occurs when you exit the application while loading nodes. This is a protection mechanism, please try not to exit while loading nodes.",
+	"信息不能为空": "Message cannot be empty.",
 }
