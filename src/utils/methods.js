@@ -5,14 +5,8 @@ let isLoading = false
 let loadingEle = null
 let toastBody = null
 const urlList = [
-	'https://rev0.aizhiyuan.cc',
-	'https://rev1.aizhiyuan.cc',
-	'https://rev0.khljbzxpeytzgsqgtfki.cc',
-	'https://rev1.khljbzxpeytzgsqgtfki.cc',
-	'https://rev0.nebulabinaryproxy.win',
-	'https://rev1.nebulabinaryproxy.win',
-	'https://rev0.goalphacloud.com',
-	'https://rev1.goalphacloud.com',
+	'https://cd.fanya110.com',
+	'https://hz.fanya110.com'
 ]
 
 async function getServerUrl(index = 0) {
