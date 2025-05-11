@@ -21,7 +21,7 @@ export default {
 	},
 	methods: {
 		onRedirect() {
-			const officialWeb = 'https://www.locklayertech.cc/'
+			const officialWeb = 'https://www.locklayertech.com/'
 			if (window.Android && typeof window.Android.onEvent === 'function') {
 				// 触发自定义事件
 				window.Android.onEvent('openBrowser', JSON.stringify({url: officialWeb}));
