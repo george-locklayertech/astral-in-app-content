@@ -86,17 +86,24 @@ export default {
         this.amount = parseFloat(response.msg.amount / 100).toFixed(2)
         this.paymentMethod = response.msg.productId.indexOf('wechatpay') >=0 ? '微信支付' : '支付宝'
         this.paymentType = response.msg.productId.indexOf('wechatpay') >=0 ? 'wechatpay' : 'alipay'
-        this.paymentLink = response.msg.paymentLink
-        if (this.paymentLinkDisplayType === 'qrcode') {
-          this.generateQrCode(response.msg.paymentLink)
-        }
 
-        if (this.paymentType === 'wechatpay' && this.paymentLinkDisplayType === 'payurl') {
-          window.open(this.paymentLink, '_self');
-        }
-        if(this.paymentType === 'alipay' && this.paymentLinkDisplayType === 'payurl') {
-          window.open(this.paymentLink, '_self');
-        }
+        this.paymentLink = response.msg.paymentLink
+
+        window.open(this.paymentLink, '_self');
+        // if (this.paymentLinkDisplayType === 'qrcode') {
+        //   this.generateQrCode(response.msg.paymentLink)
+        // }
+        //
+        // if (this.paymentType === 'wechatpay' && this.paymentLinkDisplayType === 'payurl') {
+        //   window.open(this.paymentLink, '_self');
+        // }
+        // if(this.paymentType === 'alipay' && this.paymentLinkDisplayType === 'payurl') {
+        //   window.open(this.paymentLink, '_self');
+        // }
+        //
+        // if (this.paymentType === 'wechatpay' && this.paymentLinkDisplayType === 'qrcode' && this.paymentLink.startsWith('weixin://')) {
+        //   window.open(this.paymentLink, '_blank');
+        // }
 
       } else {
 

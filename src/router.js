@@ -7,12 +7,14 @@ import ReferCodePage from './pages/ReferCodePage.vue';
 import ReferenceRecordPage from './pages/ReferenceRecordPage.vue';
 import AboutPage from './pages/AboutPage.vue';
 import FaqPage from './pages/FaqPage.vue';
+import PaymentPage from './pages/PaymentPage.vue';
 
 const router = createRouter({
 	history: createWebHistory(),
 	routes: [
 		{path: '/', component: WebListPage, name: 'webList'},
 		{path: '/weblist', component: WebListPage, name: 'webList'},
+		{path: '/payment', component: PaymentPage, name: 'PaymentPage'},
 		{path: '/feedback', component: FeedbackPage, name: 'feedback'},
 		{path: '/createFeedback', component: CreateFeedbackPage, name: 'createFeedback'},
 		{path: '/chat', component: ChatPage, name: 'chat'},
