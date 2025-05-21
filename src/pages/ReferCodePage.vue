@@ -9,6 +9,9 @@
 			<div class="refer-link-wrapper">{{ $t('点此复制分享链接') }}</div>
 			<img class="refer-code-copy-btn" src="../assets/link.svg" alt="link">
 		</div>
+        <div class="qr-canvas-wrapper">
+            <canvas id="share_qr_canvas" style="margin-top: 1em; width: 5em;height: 5em;"/>
+        </div>
 
 		<div class="manual-container">
 			<div class="manual-title">{{ $t('使用指南') }}</div>
@@ -29,6 +32,7 @@
 </template>
 <script>
 import {hideLoading, postRequestAsync, showLoading, showToast, verifyTicketSessionId} from "@/utils/methods";
+import QRCode from "qrcode";
 
 export default {
 	name: "ReferCodePage",
@@ -50,12 +54,7 @@ export default {
 			if (window.Android && typeof window.Android.onEvent === 'function') {
 				window.Android.onEvent('showLoading', JSON.stringify({tag: 'verifyTicketSessionId'}))
 			}
-				// else if (window.chrome && window.chrome.webview) {
-				// 	window.chrome.webview.postMessage(JSON.stringify({
-				// 		type: 'showLoading',
-				// 		tag: 'verifyTicketSessionId'
-				// 	}));
-			// }
+
 			else {
 				showLoading()
 			}
@@ -75,12 +74,7 @@ export default {
 				if (window.Android && typeof window.Android.onEvent === 'function') {
 					window.Android.onEvent('hideLoading', JSON.stringify({tag: 'verifyTicketSessionId'}))
 				}
-					// else if (window.chrome && window.chrome.webview) {
-					// 	window.chrome.webview.postMessage(JSON.stringify({
-					// 		type: 'hideLoading',
-					// 		tag: 'verifyTicketSessionId'
-					// 	}));
-				// }
+
 				else {
 					hideLoading()
 				}
@@ -92,12 +86,7 @@ export default {
 				if (window.Android && typeof window.Android.onEvent === 'function') {
 					window.Android.onEvent('showLoading', JSON.stringify({tag: 'getReferInfo'}))
 				}
-					// else if (window.chrome && window.chrome.webview) {
-					// 	window.chrome.webview.postMessage(JSON.stringify({
-					// 		type: 'showLoading',
-					// 		tag: 'getReferInfo'
-					// 	}));
-				// }
+
 				else {
 					showLoading()
 				}
@@ -107,6 +96,7 @@ export default {
 				if (response && response?.code === 200) {
 					this.referLink = response.msg.referLink
 					this.referCode = response.msg.referCode
+                    this.generateShareQrCode()
 				}
 
 			} finally {
@@ -178,7 +168,27 @@ export default {
 				window.webkit.messageHandlers.appInterface.postMessage(message);
 			}
 
-		}
+		},
+        generateShareQrCode(time = 1, maxTime = 5) {
+            if (time >= maxTime) {
+                return
+            }
+            const canvasId = 'share_qr_canvas'
+            const canvas = document.getElementById(canvasId)
+            if (!canvas) {
+                setTimeout(() => {
+                    this.generateQrCode(this.referLink, ++time, maxTime)
+                }, 1000)
+                return
+            }
+            QRCode.toCanvas(canvas, this.referLink, function (error) {
+                if (error) {
+                    console.error(error)
+                    return
+                }
+                console.log('success!');
+            })
+        },
 	}
 }
 </script>
@@ -262,5 +272,9 @@ export default {
 .open-reference-record-btn {
 	line-height: 1;
 	cursor: pointer;
+}
+
+.qr-canvas-wrapper{
+    margin-bottom: 2em;
 }
 </style>
