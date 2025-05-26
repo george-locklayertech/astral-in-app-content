@@ -17,7 +17,7 @@
                 支付方式：{{ this.paymentMethod }}
             </div>
             <div v-if="this.paymentType === 'wechatpay'">
-                <div class="payment-wechatpay-method">方式一：扫描下面二维码进行支付</div>
+                <div class="payment-wechatpay-method">方式一：扫描或截图下面二维码进行支付</div>
                 <div class="qr-canvas-wrapper">
                     <canvas id="wx_qr_canvas" style="margin-top: 1em; width: 5em;height: 5em;"/>
                 </div>
@@ -93,7 +93,8 @@ export default {
 
                 this.paymentLink = response.msg.paymentLink
 
-                window.open(this.paymentLink, '_self');
+                // window.open(this.paymentLink, '_self');
+                this.generateQrCode(this.paymentLink)
 
             } else {
 
