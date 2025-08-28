@@ -16,6 +16,10 @@
             <div class="payment-display-duration">
                 支付方式：{{ this.paymentMethod }}
             </div>
+
+            <div class="payment-notification">
+                请注意：支付成功后，会员时长可能需要1-2分钟才能完全生效，您可以在【菜单】-【账户信息】中刷新查看最新的会员状态。
+            </div>
             <div v-if="this.paymentType === 'wechatpay'">
                 <div class="payment-wechatpay-method">方式一：扫描或截图下面二维码进行支付</div>
                 <div class="qr-canvas-wrapper">
@@ -153,6 +157,14 @@ export default {
     margin-top: 2em;
 }
 
+.payment-notification{
+    color: var(--red-color);
+    font-size: 1em;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0.4em 1em;
+}
+
 .payment-display-container {
     margin-bottom: 10em;
 }
@@ -188,7 +200,7 @@ export default {
     align-items: start;
     color: var(--white-color);
     font-size: 1.2em;
-    margin-top: 0.8em;
+    margin: 0.8em auto 0 auto;
 }
 
 .payment-wechat-btn {
