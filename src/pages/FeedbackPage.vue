@@ -1,5 +1,9 @@
 <template>
 	<div class="page-container" v-if="this.canShowContent === true">
+		<div class="feedback-refresh-btn" @click="this.onRefresh()">
+			<img class="feedback-refresh-icon" src="../assets/refresh.svg" alt="refresh" v-if="!isRefreshing">
+			<img class="feedback-refresh-icon feedback-refresh-spinning" src="../assets/refresh.svg" alt="refresh" v-else>
+		</div>
 		<div class="feedback-btn" @click="this.onNewFeedback()">{{ $t('新建问题反馈') }}</div>
 
 		<div class="feedback-des-container">
@@ -49,7 +53,8 @@ export default {
 		return {
 			topicList: [],
 			ticketSessionId: null,
-			canShowContent: true
+			canShowContent: true,
+			isRefreshing: false
 		}
 	},
 	async mounted() {
@@ -99,6 +104,15 @@ export default {
 					topicId: topicId
 				};
 				window.webkit.messageHandlers.appInterface.postMessage(message);
+			}
+		},
+		async onRefresh() {
+			if (this.isRefreshing) return
+			this.isRefreshing = true
+			try {
+				await this.getAllTopics()
+			} finally {
+				this.isRefreshing = false
 			}
 		},
 		onNewFeedback() {
@@ -175,6 +189,33 @@ export default {
 </script>
 
 <style scoped>
+
+.feedback-refresh-btn {
+	position: absolute;
+	top: 0;
+	right: 0;
+	cursor: pointer;
+	padding: 8px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	z-index: 10;
+	color: #E6D5B87F;
+}
+
+.feedback-refresh-icon {
+	width: 24px;
+	height: 24px;
+}
+
+.feedback-refresh-spinning {
+	animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+	from { transform: rotate(0deg); }
+	to { transform: rotate(360deg); }
+}
 
 .feedback-btn {
 	background-color: var(--primary-color);

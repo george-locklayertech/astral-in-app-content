@@ -70,7 +70,6 @@ import {hideLoading, postRequestAsync, showLoading, showToast, verifyTicketSessi
 import {timezone} from "@/utils/constants";
 import ConfirmModal from "@/components/ConfirmModal.vue";
 
-const moment = require('moment-timezone')
 export default {
 	name: "ReferenceRecordPage",
 	components: {ConfirmModal},
@@ -220,7 +219,8 @@ export default {
 
 		},
 		formatTimeString(timestamp) {
-			return moment(parseInt(timestamp)).tz(timezone).format('YYYY-MM-DD');
+			// en-CA locale formats as YYYY-MM-DD natively, compatible with all Android WebView versions
+			return new Date(parseInt(timestamp)).toLocaleDateString('en-CA', { timeZone: timezone });
 		},
 		onTabClicked(selected) {
 			this.currentSelectedTab = selected

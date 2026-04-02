@@ -1,5 +1,9 @@
 <template>
     <div class="page-container chat-container" v-if="this.canShowContent === true">
+        <div class="chat-refresh-btn" @click="this.onRefresh()">
+            <img class="chat-refresh-icon" src="../assets/refresh.svg" alt="refresh" v-if="!isRefreshing">
+            <img class="chat-refresh-icon chat-refresh-spinning" src="../assets/refresh.svg" alt="refresh" v-else>
+        </div>
         <div class="chat-page-header" ref="catInfoContainer">
             <div class="chat-page-header-label">{{ $t('反馈类型：') }}</div>
 
@@ -66,7 +70,8 @@ export default {
             chatContent: null,
             showImage: false,
             imageUrl: null,
-            isSending: false
+            isSending: false,
+            isRefreshing: false
         }
     },
     async mounted() {
@@ -74,6 +79,15 @@ export default {
         await this.getFeedbackDetail()
     },
     methods: {
+        async onRefresh() {
+            if (this.isRefreshing) return
+            this.isRefreshing = true
+            try {
+                await this.getFeedbackDetail()
+            } finally {
+                this.isRefreshing = false
+            }
+        },
         async initPage() {
             try {
                 if (window.Android && typeof window.Android.onEvent === 'function') {
@@ -260,6 +274,33 @@ export default {
 </script>
 
 <style scoped>
+.chat-refresh-btn {
+    position: absolute;
+    top: 0;
+    right: 0;
+    cursor: pointer;
+    padding: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+    color: #E6D5B87F;
+}
+
+.chat-refresh-icon {
+    width: 24px;
+    height: 24px;
+}
+
+.chat-refresh-spinning {
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
 .chat-container {
     overflow-y: hidden !important;
     height: 100% !important;

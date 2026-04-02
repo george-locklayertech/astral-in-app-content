@@ -1,8 +1,7 @@
 import { createApp } from 'vue'
 import App from './App.vue'
 import router from './router';
-import Antd from 'ant-design-vue';
-import 'ant-design-vue/dist/antd.css';
+import SimplePagination from './components/SimplePagination.vue';
 const app = createApp(App);
 import { getServerUrl } from './utils/methods'
 import { setupI18n } from './lang/i18n.js'
@@ -19,7 +18,7 @@ router.beforeEach(async (to, from, next) => {
 const i18n = setupI18n()
 
 app.use(router); // 使用Vue Router插件
-app.use(Antd)
+app.component('a-pagination', SimplePagination)
 app.config.globalProperties.$t = i18n.t
 app.config.globalProperties.$lang = i18n.currentLang
 

@@ -1,5 +1,3 @@
-import axios from "axios";
-
 let server = null
 let isLoading = false
 let loadingEle = null
@@ -145,29 +143,41 @@ async function uploadFile(url, formData, uploadProgress, uploadSuccess, uploadFa
 		showLoading()
 	}
 
-	axios.post(`${server}/${url}`, formData, {
-		headers: {
-			'Content-Type': 'multipart/form-data'
-		},
-		onUploadProgress: function (progressEvent) {
-			// 计算上传进度的百分比
-			const percentCompleted = Math.round((progressEvent.loaded * 100) / progressEvent.total);
-			uploadProgress(percentCompleted)
-			// console.log(`Upload progress: ${percentCompleted}%`);
-			// 你可以在这里根据百分比来更新UI，例如进度条或者状态信息
-		}
-	}).then(response => {
-		uploadSuccess(response.data)
-	})
-		.catch(error => {
-			uploadFail()
-		}).finally(() => {
+	try {
+		const xhr = new XMLHttpRequest();
+		xhr.open('POST', `${server}/${url}`);
+		xhr.upload.onprogress = function (progressEvent) {
+			if (progressEvent.lengthComputable) {
+				const percentCompleted = Math.round((progressEvent.loaded * 100) / progressEvent.total);
+				uploadProgress(percentCompleted);
+			}
+		};
+		xhr.onload = function () {
+			if (xhr.status >= 200 && xhr.status < 300) {
+				uploadSuccess(JSON.parse(xhr.responseText));
+			} else {
+				uploadFail();
+			}
+		};
+		xhr.onerror = function () {
+			uploadFail();
+		};
+		xhr.onloadend = function () {
+			if (window.Android && typeof window.Android.onEvent === 'function') {
+				window.Android.onEvent('hideLoading', JSON.stringify({tag: 'uploadFile'}));
+			} else {
+				hideLoading();
+			}
+		};
+		xhr.send(formData);
+	} catch (e) {
+		uploadFail();
 		if (window.Android && typeof window.Android.onEvent === 'function') {
-			window.Android.onEvent('hideLoading', JSON.stringify({tag: 'uploadFile'}))
+			window.Android.onEvent('hideLoading', JSON.stringify({tag: 'uploadFile'}));
 		} else {
-			hideLoading()
+			hideLoading();
 		}
-	});
+	}
 }
 
 function showLoading() {
